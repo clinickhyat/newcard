@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>لوحة الطبيب — المعاينات</title>
+<style>
+  :root{--teal:#0e6f66;--teal2:#12a394;--ink:#123;--muted:#7a8f8a;--line:#dfecea;--card:#fff;--red:#e2412f;--gold:#c98a06}
+  *{box-sizing:border-box}
+  body{margin:0;background:#eef7f5;color:var(--ink);font-family:"Segoe UI",Tahoma,system-ui,"Noto Kufi Arabic",sans-serif}
+  .shell{max-width:520px;margin:0 auto;padding:10px 10px 30px}
+  .head{background:linear-gradient(160deg,#0e6f66,#0b5a53);color:#eafff9;border-radius:18px;padding:16px;text-align:center;margin-bottom:12px}
+  .head h1{margin:0;font-size:19px;font-weight:900}
+  .head p{margin:6px 0 0;font-size:11.5px;color:#b7e6dd}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+  .box h2{margin:0 0 10px;font-size:14px;display:flex;align-items:center;gap:6px}
+  .box h2:before{content:"";width:4px;height:16px;border-radius:4px;background:var(--teal2)}
+  label{display:block;font-size:11.5px;font-weight:800;color:#3f625d;margin:8px 0 4px}
+  input,textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 12px;font-family:inherit;font-size:13px;background:#fbfefd}
+  textarea{min-height:92px;resize:vertical}
+  button{border:0;border-radius:11px;padding:12px;font-family:inherit;font-size:13.5px;font-weight:900;cursor:pointer;width:100%}
+  .primary{background:var(--teal);color:#fff}
+  .ghost{background:#f2fbf8;color:#134e4a;border:1px solid var(--line)}
+  .row{display:flex;gap:8px}
+  .msg{font-size:12px;font-weight:800;margin-top:8px;min-height:16px}
+  .msg.err{color:var(--red)} .msg.ok{color:#0a7d63}
+  .item{border:1px solid var(--line);border-radius:13px;padding:11px;margin-bottom:8px;background:#fbfefd;cursor:pointer}
+  .item .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .item .nm{font-size:13.5px;font-weight:900}
+  .item .no{font-size:11px;color:var(--muted);font-weight:800;direction:ltr}
+  .tag{font-size:10px;font-weight:900;border-radius:999px;padding:3px 9px;white-space:nowrap}
+  .tag.high{background:#fdeceb;color:#a3221a}
+  .tag.med{background:#fff6dd;color:var(--gold)}
+  .tag.low{background:#eafaf5;color:#0a7d63}
+  .tag.new{background:#eaf1fb;color:#1d4d84}
+  .kv{display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-bottom:1px dashed var(--line)}
+  .kv:last-child{border:0}
+  .kv b{font-weight:900}
+  .ans{font-size:12px;line-height:1.8;padding:6px 0;border-bottom:1px dashed var(--line)}
+  .ans i{font-style:normal;color:var(--muted);font-weight:800}
+  .hide{display:none!important}
+  .foot{text-align:center;font-size:10.5px;color:var(--muted);margin-top:14px;line-height:1.8}
+  .pill{display:inline-block;background:#eafaf5;color:#0a7d63;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:900;margin:2px}
+  .approval{display:flex;align-items:flex-start;gap:9px;margin-top:10px;padding:10px;border:1px solid #cde6dc;border-radius:11px;background:#f4fbf8;font-size:11.5px;line-height:1.8;font-weight:800;color:#24554b}
+  .approval input{width:18px;height:18px;flex:none;margin:2px 0 0;accent-color:var(--teal)}
+  .patient-preview{background:#f7fbfa;border:1px dashed #b9d8cc;border-radius:11px;padding:10px;margin-top:9px;font-size:12px;line-height:1.8;white-space:pre-wrap;min-height:36px}
+  .modal{position:fixed;inset:0;background:#0b2521a8;display:none;place-items:center;padding:18px;z-index:100}
+  .modal.open{display:grid}.modal-box{width:min(100%,420px);max-height:80vh;overflow:auto;background:#fff;border-radius:18px;padding:16px;box-shadow:0 16px 50px #001a1570}
+  .row button{flex:1;min-width:0;width:auto}
+  .pr-dental-chart{margin:8px 0 10px;padding:9px;border:1px solid #d8e6e1;border-radius:12px;background:#fbfdfc}
+  .pr-dental-map{width:100%}
+  .pr-dental-row{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:2px;min-width:0;direction:ltr}
+  .pr-dental-row+.pr-dental-row{margin-top:5px}
+  .pr-dental-cell{min-width:0;padding:3px 1px 2px;border:1px solid #e4d9cb;border-radius:7px;background:#fffaf2;text-align:center;color:#52665e}
+  .pr-dental-cell svg{display:block;width:24px;height:auto;max-width:100%;margin:0 auto 2px}
+  .pr-dental-cell b{display:block;font-size:8px;line-height:1.1;direction:ltr}
+  .pr-dental-cell.picked{border-color:#e2412f;background:#fdeceb;color:#a3221a}
+  .pr-dental-cell.implant{border-color:#2f6fb5;background:#eaf1fb;color:#1d4d84}
+  .pr-dental-cell.healthy{border-color:#cfe0dc;background:#fff;color:#6d8b84}
+  .pr-dental-legend{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:8px;color:#49645d;font-size:10px;font-weight:800}
+  .pr-dental-legend span{display:inline-flex;align-items:center;gap:4px}
+  .pr-dental-legend i{width:11px;height:11px;display:inline-block;border:1px solid;border-radius:4px}
+  .pr-dental-legend .picked i{background:#fdeceb;border-color:#e2412f}
+  .pr-dental-legend .implant i{background:#eaf1fb;border-color:#2f6fb5}
+  .pr-dental-legend .healthy i{background:#fff;border-color:#cfe0dc}
+</style>
+<style id="professionalReportStyles">
+  .report-modal-box{width:min(100%,900px);max-height:92vh;overflow:auto;background:#07171a;border:1px solid #17414a;border-radius:18px;padding:10px;box-shadow:0 22px 60px #0009}
+  .report-actions{display:flex;gap:7px;position:sticky;top:-10px;z-index:4;padding:6px;background:#07171a}
+  .report-actions button{flex:1;width:auto;padding:10px 8px;font-size:11.5px}
+  .prof-report{max-width:820px;margin:0 auto;background:#0c242a;color:#eafaf6;border:1px solid #17414a;border-radius:17px;overflow:hidden;font-family:"Segoe UI",Tahoma,system-ui,"Noto Kufi Arabic",sans-serif}
+  .pr-head{display:flex;gap:12px;align-items:center;padding:16px 18px;background:linear-gradient(135deg,#0f766e,#0b3b36)}
+  .pr-logo{width:48px;height:48px;flex:0 0 auto;display:grid;place-items:center;border-radius:13px;background:#08201d;font-size:24px}
+  .pr-head h1{font-size:16px;margin:0}.pr-head p{font-size:11px;color:#cfeee7;margin:4px 0 0}
+  .pr-meta{margin-right:auto;text-align:left;font-size:10px;color:#d6f2ec;line-height:1.8;overflow-wrap:anywhere}
+  .pr-warning{padding:9px 14px;background:#332a12;border-bottom:1px solid #6b551d;color:#ffdf84;font-size:10.5px;line-height:1.8}
+  .pr-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#17414a}
+  .pr-stat{background:#0a1f24;padding:10px;text-align:center}.pr-stat b{display:block;font-size:14px;margin-bottom:3px}.pr-stat span{font-size:10px;color:#8ab9b0;font-weight:800}
+  .pr-sec{padding:13px 16px;border-top:1px solid #17414a}.pr-sec h2{font-size:12px;margin:0 0 9px;color:#35d0bb;display:flex;align-items:center;gap:7px}
+  .pr-n{background:#0e3b35;border:1px solid #17695e;border-radius:7px;padding:1px 7px;font-size:10px;color:#8ef0dc}
+  .pr-cols{display:grid;grid-template-columns:1fr 1fr;gap:9px}.pr-box{background:#0a1f24;border:1px solid #17414a;border-radius:12px;padding:10px;min-width:0}
+  .pr-box h3{font-size:11px;color:#9fe6d9;margin:0 0 7px}.pr-box ul,.pr-box ol{margin:0;padding-inline-start:18px;font-size:11px;line-height:1.85;color:#d5efea}
+  .pr-box li{overflow-wrap:anywhere}.pr-list-empty,.pr-muted{font-size:10.5px;color:#8ab9b0;line-height:1.8}
+  .pr-hyp{margin-bottom:11px}.pr-hrow{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;line-height:1.6}.pr-hrow b{overflow-wrap:anywhere}.pr-pct{color:#ffcf5c;font-weight:900;white-space:nowrap}
+  .pr-bar{height:8px;background:#123039;border-radius:99px;overflow:hidden;margin:5px 0}.pr-bar i{display:block;height:100%;background:linear-gradient(90deg,#12a394,#ffcf5c)}
+  .pr-footer{padding:11px 16px;background:#0a1f24;border-top:1px solid #17414a;text-align:center;color:#8ab9b0;font-size:10px;line-height:1.9}
+  @media(max-width:560px){.pr-stats{grid-template-columns:repeat(2,1fr)}.pr-cols{grid-template-columns:1fr}.pr-head{align-items:flex-start}.pr-meta{font-size:9px}.report-actions button{font-size:10px;padding:9px 4px}}
+  @media print{body{background:#fff!important;padding:0!important}body.printing-report>*:not(#reportModal){display:none!important}body.printing-report #reportModal{position:static!important;inset:auto!important;display:block!important;background:#fff!important;padding:0!important}body.printing-report #reportModal .report-modal-box{width:100%!important;max-height:none!important;overflow:visible!important;padding:0!important;border:0!important;box-shadow:none!important;background:#fff!important}body.printing-report #reportModal .report-actions{display:none!important}.prof-report{max-width:none!important;border:0!important;border-radius:0!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="head">
+    <h1>👨‍⚕️ لوحة الطبيب</h1>
+    <p id="clinicLine">المعاينات الواردة من المرضى</p>
+  </div>
+
+  <!-- تسجيل الدخول -->
+  <div class="box" id="loginBox">
+    <h2>تسجيل الدخول</h2>
+    <label for="email">البريد الإلكتروني</label>
+    <input id="email" type="email" autocomplete="username" placeholder="doctor@clinic.com">
+    <label for="pass">كلمة المرور</label>
+    <input id="pass" type="password" autocomplete="current-password" placeholder="••••••••">
+    <div style="margin-top:12px"><button class="primary" id="loginBtn">دخول</button></div>
+    <div class="msg" id="loginMsg"></div>
+  </div>
+
+  <!-- القائمة -->
+  <div class="box hide" id="listBox">
+    <div class="row" style="margin-bottom:10px">
+      <button class="ghost" id="refreshBtn">🔄 تحديث</button>
+      <button class="ghost" type="button" onclick="location.href='./clinic-services.html'">⚙️ إدارة الخدمات والأيقونات</button>
+      <button class="ghost" id="logoutBtn">خروج</button>
+    </div>
+    <h2>المعاينات (<span id="count">0</span>)</h2>
+    <div id="list"></div>
+  </div>
+
+  <!-- التفاصيل -->
+  <div class="box hide" id="detailBox">
+    <div class="row" style="margin-bottom:10px">
+      <button class="ghost" id="backBtn">→ عودة للقائمة</button>
+      <button class="ghost" id="cardBtn">🩺 البطاقة</button>
+      <button class="ghost" id="reportBtn">📑 التقرير الاحترافي</button>
+    </div>
+    <h2 id="dTitle">تفاصيل المعاينة</h2>
+    <div id="dBody"></div>
+    <label for="note">الخلاصة الموجّهة للمريض — حرّرها بنفسك قبل الإرسال</label>
+    <p style="font-size:11px;color:var(--muted);line-height:1.8;margin:0 0 6px">هذا النص وحده سيصل إلى المريض. التقرير الداخلي والفرضيات لا يُرسلان تلقائياً.</p>
+    <textarea id="note" placeholder="اكتب خلاصة واضحة بلغة مناسبة للمريض والخطوة التالية…"></textarea>
+    <div class="patient-preview"><b>معاينة ما سيظهر للمريض:</b><div id="patientPreview" style="margin-top:5px;color:#17483f"></div></div>
+    <label class="approval"><input id="approvePatient" type="checkbox"><span>راجعت النص أعلاه، وحرّرته كخلاصة للمريض، وأعتمد إرساله الآن. لن يُرسل التقرير الآلي الداخلي.</span></label>
+    <div style="margin-top:10px"><button class="primary" id="sendBtn">✅ أعتمد وأرسل الخلاصة</button></div>
+    <div class="msg" id="sendMsg"></div>
+  </div>
+
+  <div class="foot">جميع الحقوق محفوظة © · إدارة النظام: smartclinic1997@gmail.com<br>المعاينة أولية وليست تشخيصاً طبياً</div>
+</div>
+<div class="modal" id="cardModal" role="dialog" aria-modal="true" aria-labelledby="cardModalTitle">
+  <div class="modal-box"><h2 id="cardModalTitle">بطاقة المعاينة</h2><div id="cardModalBody" style="font-size:12px;line-height:1.9;white-space:pre-wrap"></div><button class="ghost" id="closeCardModal" style="margin-top:12px">إغلاق</button></div>
+</div>
+<div class="modal" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportDialogTitle">
+  <div class="report-modal-box">
+    <div class="report-actions">
+      <button class="ghost" id="reportPrint">🖨️ طباعة</button>
+      <button class="ghost" id="reportSave">⬇️ حفظ HTML</button>
+      <button class="ghost" id="closeReport">✖ إغلاق التقرير</button>
+    </div>
+    <div id="reportPreview"></div>
+  </div>
+</div>
+
+<script>window.__DOC__={base:"https://ebuumyqofptnjjaujlyd.supabase.co/functions/v1/telegram-bot"};</script>
+<script>
+(function(){
+  var CFG = window.__DOC__ || {};
+  var BASE = CFG.base || (new URLSearchParams(location.search).get('api') || (location.origin + location.pathname));
+  var S = { token:'', clinic:'', cards:[], current:null };
+  try{ localStorage.removeItem('doc_token'); }catch(_){}
+
+  function el(id){ return document.getElementById(id); }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function api(action, body){
+    return fetch(BASE + '?action=' + encodeURIComponent(action), {
+      method:'POST',
+      headers:{'Content-Type':'application/json', 'Authorization':'Bearer ' + (S.token||'')},
+      body: JSON.stringify(body||{})
+    }).then(function(r){ return r.json().catch(function(){ return {ok:false,error:'رد غير صالح'}; }); });
+  }
+
+  function save(){ try{ if(S.token) sessionStorage.setItem('doc_token', S.token); else sessionStorage.removeItem('doc_token'); }catch(_){} }
+  function restore(){ try{ return sessionStorage.getItem('doc_token')||''; }catch(_){ return ''; } }
+
+  var DENTAL_UPPER=['18','17','16','15','14','13','12','11','21','22','23','24','25','26','27','28'];
+  var DENTAL_LOWER=['48','47','46','45','44','43','42','41','31','32','33','34','35','36','37','38'];
+  var DENTAL_ROOTS={
+    incisor:'M13 24 C12 32 13 42 17 49 Q18 51 19 49 C23 42 24 32 23 24 Z',
+    canine:'M11 24 C10 32 11 44 17 51 Q18 52 19 51 C25 44 26 32 25 24 Z',
+    premolar:'M10 24 C9 31 7 42 10 47 Q12 50 14 45 L18 29 L22 46 Q24 50 26 47 C29 42 27 31 26 24 Z',
+    molar:'M7 24 C7 31 5 41 8 47 Q10 50 12 45 L16 29 L17 46 Q18 49 20 46 L24 29 L28 47 Q30 50 32 47 C35 41 31 31 29 24 Z'
+  };
+  var DENTAL_CROWNS={
+    incisor:'M9 22 Q7 17 8 12 Q9 7 14 8 Q17 7 18 10 Q19 7 22 8 Q27 7 28 12 Q29 17 27 22 Q24 29 18 30 Q12 29 9 22 Z',
+    canine:'M9 22 Q7 17 10 12 Q13 9 18 6 Q23 9 26 12 Q29 17 27 22 Q24 29 18 30 Q12 29 9 22 Z',
+    premolar:'M9 21 Q7 17 8 12 Q9 8 13 8 Q16 9 18 12 Q20 9 23 8 Q27 8 28 12 Q29 17 27 21 Q24 29 18 30 Q12 29 9 21 Z',
+    molar:'M7 21 Q5 17 6 12 Q7 8 12 8 L17 11 L18 12 L20 10 Q25 7 29 11 Q32 15 29 21 Q26 29 18 30 Q10 29 7 21 Z'
+  };
+  var DENTAL_GROOVES={
+    incisor:'M11 13 Q18 10 25 13',
+    canine:'M18 11 Q17 18 18 26',
+    premolar:'M11 15 Q18 18 25 15 M18 15 L18 25',
+    molar:'M10 14 Q18 19 26 14 M18 14 L18 25'
+  };
+  function dentalToothSvg(status,id,isUpper){
+    var digit=Number(String(id).slice(-1)),type=digit<=2?'incisor':(digit===3?'canine':(digit<=5?'premolar':'molar'));
+    var enamel='#fff8eb',root='#efc2b1',outline='#a88974',groove='#d4ad94';
+    if(status==='pick'){outline='#c75e55';groove='#d68d7f';}
+    else if(status==='implant'){enamel='#f5f8fd';root='#d6e2f0';outline='#5078a8';groove='#9bb1cc';}
+    else if(status==='healthy'){enamel='#fff';root='#f3e7dc';outline='#9baca5';groove='#c4d2cc';}
+    var turn=isUpper?'translate(0 52) scale(1 -1)':'';
+    var implantMark=status==='implant'?'<path d="M18 31 L18 46 M15 34 H21 M14 37 H22 M14 40 H22 M15 43 H21" fill="none" stroke="#426f9f" stroke-width="1.25" stroke-linecap="round"/>':'';
+    return '<svg width="24" height="35" viewBox="0 0 36 52" aria-hidden="true" focusable="false"><g transform="'+turn+'">'+
+      '<path d="'+DENTAL_ROOTS[type]+'" fill="'+root+'" stroke="'+outline+'" stroke-width="1.25" stroke-linejoin="round"/>'+
+      '<path d="'+DENTAL_CROWNS[type]+'" fill="'+enamel+'" stroke="'+outline+'" stroke-width="1.35" stroke-linejoin="round"/>'+
+      '<path d="M10 23 Q18 27 26 23" fill="none" stroke="'+groove+'" stroke-width=".85" stroke-linecap="round"/>'+
+      '<path d="'+DENTAL_GROOVES[type]+'" fill="none" stroke="'+groove+'" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round"/>'+
+      '<path d="M11 11 Q14 9 17 10" fill="none" stroke="#fff" stroke-width="1.15" stroke-linecap="round" opacity=".9"/>'+implantMark+'</g></svg>';
+  }
+  function hasDentalChart(card){
+    if(!card)return false;
+    if(card.clinic_type==='dental')return true;
+    var map=card.teeth&&typeof card.teeth==='object'?card.teeth:{};
+    return Object.keys(map).some(function(id){return /^(1[1-8]|2[1-8]|3[1-8]|4[1-8])$/.test(String(id));});
+  }
+  function dentalChartHtml(rawMap){
+    var map=rawMap&&typeof rawMap==='object'?rawMap:{};
+    function row(ids,isUpper){return '<div class="pr-dental-row">'+ids.map(function(id){
+      var status=map[id]==='pick'||map[id]==='implant'||map[id]==='healthy'?map[id]:'',cls=status==='pick'?' picked':status==='implant'?' implant':status==='healthy'?' healthy':'';
+      var label=status==='pick'?'حددها المريض':status==='implant'?'زراعة':status==='healthy'?'سليم':'غير محدد';
+      return '<div class="pr-dental-cell'+cls+'" role="img" aria-label="السن '+id+' · '+label+'">'+dentalToothSvg(status,id,isUpper)+'<b>'+id+'</b></div>';
+    }).join('')+'</div>';}
+    return '<div class="pr-dental-chart"><div class="pr-dental-map" role="group" aria-label="مخطط FDI للأسنان الدائمة">'+row(DENTAL_UPPER,true)+row(DENTAL_LOWER,false)+'</div>'+
+      '<div class="pr-dental-legend"><span class="picked"><i></i>حددها المريض</span><span class="implant"><i></i>زراعة</span><span class="healthy"><i></i>سليم</span></div></div>';
+  }
+
+  function login(){
+    var email = el('email').value.trim(), pass = el('pass').value;
+    if(!email || !pass){ el('loginMsg').className='msg err'; el('loginMsg').textContent='أدخل البريد وكلمة المرور'; return; }
+    el('loginMsg').className='msg'; el('loginMsg').textContent='جارٍ الدخول…';
+    api('doctor_login', { email:email, password:pass }).then(function(r){
+      if(!r.ok || !r.token){ el('loginMsg').className='msg err'; el('loginMsg').textContent = r.error || 'بيانات غير صحيحة'; return; }
+      S.token = r.token; S.clinic = r.clinic || {}; save();
+      el('loginMsg').className='msg ok'; el('loginMsg').textContent='تم الدخول';
+      showList();
+    }).catch(function(e){ el('loginMsg').className='msg err'; el('loginMsg').textContent = 'تعذّر الاتصال'; });
+  }
+
+  function showList(){
+    el('loginBox').classList.add('hide');
+    el('listBox').classList.remove('hide');
+    el('detailBox').classList.add('hide');
+    if(S.clinic && S.clinic.name) el('clinicLine').textContent = S.clinic.name;
+    el('list').innerHTML = '<div class="msg">جارٍ التحميل…</div>';
+    api('doctor_cards', {}).then(function(r){
+      if(!r.ok){ el('list').innerHTML = '<div class="msg err">'+esc(r.error||'تعذّر التحميل')+'</div>'; return; }
+      S.cards = r.cards || [];
+      el('count').textContent = S.cards.length;
+      if(!S.cards.length){ el('list').innerHTML = '<div class="msg">لا توجد معاينات بعد.</div>'; return; }
+      el('list').innerHTML = S.cards.map(function(c,i){
+        var u = (c.urgency==='high'||c.urgency==='emergency') ? '<span class="tag high">عاجل</span>'
+              : c.urgency==='medium' ? '<span class="tag med">متوسط</span>'
+              : c.status==='doctor_reviewed' ? '<span class="tag low">تم الرد</span>'
+              : '<span class="tag new">جديد</span>';
+        return '<div class="item" data-i="'+i+'"><div class="top"><div><div class="nm">'+esc(c.patient_name||'مريض')+'</div>'+
+               '<div class="no">'+esc(c.preview_no||'')+' · '+esc((c.created_at||'').slice(0,10))+'</div></div>'+u+'</div></div>';
+      }).join('');
+      Array.prototype.forEach.call(document.querySelectorAll('.item'), function(node){
+        node.onclick = function(){ openCard(parseInt(node.getAttribute('data-i'),10)); };
+      });
+      var query = new URLSearchParams(location.search);
+      var targetNo = query.get('preview_no');
+      if(targetNo){
+        var targetIndex = S.cards.findIndex(function(card){ return String(card.preview_no||'')===targetNo; });
+        if(targetIndex>=0) openCard(targetIndex);
+        else el('list').insertAdjacentHTML('afterbegin','<div class="msg">لا توجد معاينة بهذا الرقم ضمن عيادتك.</div>');
+        try{history.replaceState(null,'',location.pathname+'?page=doctor');}catch(_){}
+      }
+    });
+  }
+
+  function openCard(i){
+    var c = S.cards[i]; if(!c) return;
+    S.current = c;
+    el('listBox').classList.add('hide');
+    el('detailBox').classList.remove('hide');
+    el('dTitle').textContent = 'معاينة ' + (c.preview_no||'');
+    var rep = c.ai_report || {};
+    var hypos = (rep.hypotheses||[]).map(function(h){
+      var p = Math.round((h.probability||0)*100);
+      return '<div class="kv"><b>'+esc(h.diagnosis||'')+'</b><span>'+p+'٪</span></div>';
+    }).join('') || '<div class="kv"><span>—</span></div>';
+    var missing = (rep.missing||[]).map(function(m){ return '<span class="pill">'+esc(m)+'</span>'; }).join('') || '—';
+    var flags = (rep.red_flags||[]);
+    var ans = (c.ai_answers||[]).map(function(a){ return '<div class="ans"><i>'+esc(a.q||'')+'</i><br>'+esc(a.a||'')+'</div>'; }).join('') || '<div class="ans">لا توجد إجابات محفوظة</div>';
+    var teeth = c.teeth && typeof c.teeth==='object' ? Object.keys(c.teeth) : [];
+    var mine = teeth.filter(function(k){ return c.teeth[k]==='pick'; });
+    var need = teeth.filter(function(k){ return c.teeth[k]==='implant'; });
+    var svc = (c.services||[]).map(function(s){ return '<span class="pill">'+esc(typeof s==='string'?s:(s.label||s.id))+'</span>'; }).join('') || '—';
+    el('dBody').innerHTML =
+      '<div class="kv"><b>المريض</b><span>'+esc(c.patient_name||'—')+'</span></div>'+
+      '<div class="kv"><b>الهاتف</b><span dir="ltr">'+esc(c.patient_phone||'—')+'</span></div>'+
+      '<div class="kv"><b>التاريخ</b><span>'+esc((c.created_at||'').slice(0,10))+'</span></div>'+
+      '<div class="kv"><b>الأولوية</b><span>'+esc(rep.urgency||c.urgency||'—')+'</span></div>'+
+      '<h2 style="margin-top:14px">الفرضيات (لن تُعرَض للمريض)</h2>'+hypos+
+      (flags.length? '<div class="kv" style="color:var(--red)"><b>علامات خطرة</b><span>'+esc(flags.join(' · '))+'</span></div>':'')+
+      '<h2 style="margin-top:14px">ما ينقص</h2><div>'+missing+'</div>'+
+      (hasDentalChart(c)? '<h2 style="margin-top:14px">مخطط الأسنان المحددة</h2>'+dentalChartHtml(c.teeth):'')+
+      (mine.length? '<h2 style="margin-top:14px">مناطق حددها المريض</h2><div>'+mine.map(function(k){return '<span class="pill">'+esc(k.replace(/^s:/,''))+'</span>';}).join('')+'</div>':'')+
+      (need.length? '<h2 style="margin-top:14px">تحتاج فحصاً</h2><div>'+need.map(function(k){return '<span class="pill">'+esc(k.replace(/^s:/,''))+'</span>';}).join('')+'</div>':'')+
+      '<h2 style="margin-top:14px">الخدمات المختارة</h2><div>'+svc+'</div>'+
+      '<h2 style="margin-top:14px">إجابات المريض ('+(c.ai_answers||[]).length+')</h2>'+ans;
+    el('note').value = c.doctor_note || '';
+    el('approvePatient').checked = false;
+    el('patientPreview').textContent = el('note').value || 'اكتب الخلاصة التي راجعتها واعتمدتها للمريض.';
+    el('sendMsg').textContent = '';
+    var query = new URLSearchParams(location.search);
+    if(query.get('report')==='1' && query.get('preview_no')===String(c.preview_no||'')) openReport();
+  }
+
+  function reportHtml(c){
+    var rep = c.ai_report || {};
+    var hypotheses = Array.isArray(rep.hypotheses) ? rep.hypotheses.slice(0,8) : [];
+    var answers = Array.isArray(c.ai_answers) ? c.ai_answers.slice(0,20) : [];
+    var redFlags = Array.isArray(rep.red_flags) ? rep.red_flags.slice(0,8) : [];
+    var missing = Array.isArray(rep.missing) ? rep.missing.slice(0,12) : [];
+    var actions = Array.isArray(rep.actions) ? rep.actions.slice(0,12) : [];
+    var urgencyMap = {low:'منخفضة',medium:'متوسطة',high:'عالية',emergency:'طارئة'};
+    var typeMap = {dental:'الأسنان',heart:'القلب',brain:'الدماغ',lung:'الرئة',liver:'الكبد',kidney:'الكلى',intestine:'الأمعاء',pancreas:'البنكرياس',eye:'العين',skin:'الجلد',multi:'متعدد التخصصات'};
+    var urgency = urgencyMap[rep.urgency||c.urgency] || 'غير محددة';
+    var type = typeMap[c.clinic_type] || c.clinic_type || '—';
+    var when = '—';
+    if(c.created_at){var dt=new Date(c.created_at);when=isNaN(dt.getTime())?String(c.created_at):dt.toLocaleString('ar-YE',{timeZone:'Asia/Aden'});}
+    var hypoHtml = hypotheses.map(function(h){
+      var p = Math.round(Math.max(0,Math.min(1,Number(h&&h.probability)||0))*100);
+      var evidence = Array.isArray(h&&h.evidence) ? h.evidence.slice(0,5) : [];
+      return '<div class="pr-hyp"><div class="pr-hrow"><b>'+esc(h&&h.diagnosis||'غير محدد')+'</b><span class="pr-pct">'+p+'٪ · ترتيب آلي</span></div><div class="pr-bar"><i style="width:'+p+'%"></i></div><div class="pr-muted">'+(evidence.length?'ما استند إليه النموذج: '+evidence.map(esc).join(' · '):'لم يذكر النموذج أدلة تفصيلية لهذه الفرضية.')+'</div></div>';
+    }).join('') || '<div class="pr-list-empty">لا توجد فرضيات صالحة في السجل.</div>';
+    var answerHtml = answers.map(function(a,i){
+      return '<li><b>س'+(i+1)+': '+esc(a&&a.q||'سؤال')+'</b><br>'+esc(a&&a.a||'—')+'</li>';
+    }).join('') || '<li>لا توجد إجابات محفوظة.</li>';
+    function listHtml(items, emptyText){return items.length?'<ul>'+items.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>':'<div class="pr-list-empty">'+esc(emptyText)+'</div>';}
+    var phone = c.patient_phone ? '<li>الهاتف: <b dir="ltr">'+esc(c.patient_phone)+'</b></li>' : '';
+    var clinicName = esc(S.clinic&&S.clinic.name||'العيادة');
+    var model = esc(rep.model||c.ai_model||'غير محدد');
+    var previewNo = esc(c.preview_no||'—');
+    var name = esc(c.patient_name||'—');
+    var reportTitle = 'تقرير معاينة سريري أولي';
+    return '<article class="prof-report">'+
+      '<header class="pr-head"><div class="pr-logo">🏥</div><div><h1 id="reportDialogTitle">'+reportTitle+'</h1><p>سري للطبيب المعالج · مساعدة لاتخاذ القرار وليست تشخيصاً</p></div><div class="pr-meta"><b>'+clinicName+'</b><div>'+esc(type)+'</div><div>'+previewNo+' · '+esc(when)+'</div></div></header>'+
+      '<div class="pr-warning">⚠️ فرضيات آلية أولية للمراجعة فقط. النسب ترتيب تقريبي غير معاير، ولا تمثل احتمالاً سريرياً مثبتاً أو تشخيصاً.</div>'+
+      '<div class="pr-stats"><div class="pr-stat"><b>'+esc(urgency)+'</b><span>الأولوية المقترحة</span></div><div class="pr-stat"><b>'+hypotheses.length+'</b><span>فرضيات أولية</span></div><div class="pr-stat"><b>'+answers.length+'</b><span>إجابات محفوظة</span></div><div class="pr-stat"><b>'+redFlags.length+'</b><span>إشارات إنذار مسجلة</span></div></div>'+
+      '<section class="pr-sec"><div class="pr-cols"><div class="pr-box"><h3>👤 المريض</h3><ul><li>الاسم: <b>'+name+'</b></li>'+phone+'<li>التخصص: '+esc(type)+'</li><li>رقم المعاينة: <b>'+previewNo+'</b></li></ul></div><div class="pr-box"><h3>⚙️ بيانات النموذج</h3><ul><li>المحرّك: <b>'+model+'</b></li><li>تاريخ السجل: '+esc(when)+'</li><li>عدد الإجابات: '+answers.length+'</li></ul></div></div></section>'+
+      '<section class="pr-sec"><h2><span class="pr-n">١</span> الفرضيات الأولية — ترتيب النموذج</h2>'+hypoHtml+'</section>'+
+      '<section class="pr-sec"><h2><span class="pr-n">٢</span> إجابات المريض المسجلة</h2><div class="pr-box"><ol>'+answerHtml+'</ol></div></section>'+
+      '<section class="pr-sec"><h2><span class="pr-n">٣</span> علامات الإنذار والمعلومات الناقصة</h2><div class="pr-cols"><div class="pr-box"><h3>⚠️ علامات الإنذار المسجلة</h3>'+listHtml(redFlags,'لم يسجل النموذج علامة إنذار صريحة؛ وهذا لا يستبعد وجود خطر سريري.')+'</div><div class="pr-box"><h3>ℹ️ معلومات أو فحوص ناقصة</h3>'+listHtml(missing,'لم يسجل النموذج عناصر ناقصة محددة.')+'</div></div></section>'+
+      '<section class="pr-sec"><h2><span class="pr-n">٤</span> خطوات مقترحة للمراجعة الطبية</h2><div class="pr-box">'+listHtml(actions,'لا توجد خطوات مقترحة محفوظة. يحدد الطبيب ما يلزم بعد الفحص.')+'</div></section>'+
+      '<section class="pr-sec"><h2><span class="pr-n">٥</span> المصادر والحدود</h2><div class="pr-box"><div class="pr-list-empty">لم تُرفق مراجع سريرية محددة مع هذه النتيجة؛ يتحقق الطبيب من الإرشادات المعتمدة قبل أي قرار. لا يعتمد تشخيص أو علاج على هذا الملخص وحده.</div></div></section>'+
+      '<footer class="pr-footer">تقرير مساعد للطبيب فقط — القرار النهائي للطبيب بعد مراجعة الملف والفحص السريري. لا يُرسل هذا التقرير أو الفرضيات إلى المريض تلقائياً.<br>المحرّك المستخدم: '+model+'</footer></article>';
+  }
+
+  function openReport(){
+    if(!S.current) return;
+    el('reportPreview').innerHTML = reportHtml(S.current);
+    el('reportModal').classList.add('open');
+    document.body.style.overflow='hidden';
+  }
+  function closeReport(){
+    el('reportModal').classList.remove('open');
+    document.body.style.overflow='';
+    el('reportBtn').focus();
+  }
+  function downloadReport(){
+    if(!S.current) return;
+    if(!window.confirm('سيُحفظ ملف HTML يتضمن بيانات صحية على هذا الجهاز. تابع فقط إذا كان الجهاز آمناً.')) return;
+    var css=el('professionalReportStyles').textContent;
+    var html='<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تقرير معاينة سريري أولي</title><style>'+css+'\nbody{margin:0;background:#07171a;color:#eafaf6;padding:14px;font-family:system-ui,Tahoma,sans-serif}.prof-report{margin:0 auto}</style></head><body>'+el('reportPreview').innerHTML+'</body></html>';
+    var blob=new Blob([html],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download='تقرير-'+String(S.current.preview_no||'معاينة').replace(/[^A-Za-z0-9ء-ي_-]/g,'_')+'.html';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);
+  }
+
+  function send(){
+    if(!S.current) return;
+    var note = el('note').value.trim();
+    if(note.length < 2){ el('sendMsg').className='msg err'; el('sendMsg').textContent='اكتب الخلاصة أولاً'; return; }
+    if(!el('approvePatient').checked){ el('sendMsg').className='msg err'; el('sendMsg').textContent='ضع علامة الاعتماد بعد مراجعة النص الموجّه للمريض'; return; }
+    if(!window.confirm('هل راجعت هذه الخلاصة وتوافق على إرسالها للمريض الآن؟')) return;
+    el('sendMsg').className='msg'; el('sendMsg').textContent='جارٍ حفظ الخلاصة المعتمدة وإرسالها…';
+    api('doctor_note', { preview_no: S.current.preview_no, note: note, approved: true }).then(function(r){
+      if(!r.ok){ el('sendMsg').className='msg err'; el('sendMsg').textContent = r.error || 'فشل الإرسال'; return; }
+      el('sendMsg').className='msg ok';
+      el('sendMsg').textContent = r.sent ? '✅ أُرسلت الخلاصة التي اعتمدتها إلى المريض في Telegram' : '✅ حُفظت الخلاصة المعتمدة؛ تعذر إرسال Telegram حالياً';
+      S.current.status = 'doctor_reviewed'; S.current.doctor_note = note;
+      el('approvePatient').checked = false;
+    }).catch(function(){ el('sendMsg').className='msg err'; el('sendMsg').textContent='تعذّر الاتصال'; });
+  }
+
+  el('loginBtn').onclick = login;
+  el('pass').onkeydown = function(e){ if(e.key==='Enter') login(); };
+  el('refreshBtn').onclick = showList;
+  el('backBtn').onclick = showList;
+  el('sendBtn').onclick = send;
+  el('logoutBtn').onclick = function(){ S.token=''; save(); el('listBox').classList.add('hide'); el('loginBox').classList.remove('hide'); };
+  el('cardBtn').onclick = function(){
+    if(!S.current) return;
+    var c=S.current;
+    var services=(c.services||[]).map(function(x){return typeof x==='string'?x:(x.label||x.id||'');}).filter(Boolean);
+    var zones=c.teeth&&typeof c.teeth==='object'?Object.keys(c.teeth).filter(function(k){return c.teeth[k];}).map(function(k){return k.replace(/^s:/,'')+' ('+c.teeth[k]+')';}):[];
+    el('cardModalBody').textContent='المريض: '+(c.patient_name||'—')+'\nرقم المتابعة: '+(c.preview_no||'—')+'\nالتاريخ: '+String(c.created_at||'').slice(0,10)+'\nنوع العيادة: '+(c.clinic_type||'—')+'\nالخدمات: '+(services.join(' · ')||'—')+'\nالمناطق المحددة: '+(zones.join(' · ')||'—');
+    el('cardModal').classList.add('open');
+  };
+  el('closeCardModal').onclick=function(){el('cardModal').classList.remove('open');};
+  el('cardModal').onclick=function(e){if(e.target===el('cardModal'))el('cardModal').classList.remove('open');};
+  el('reportBtn').onclick=openReport;
+  el('reportPrint').onclick=function(){
+    document.body.classList.add('printing-report');
+    window.addEventListener('afterprint',function(){document.body.classList.remove('printing-report');},{once:true});
+    window.print();
+    setTimeout(function(){document.body.classList.remove('printing-report');},1200);
+  };
+  el('reportSave').onclick=downloadReport;
+  el('closeReport').onclick=closeReport;
+  el('reportModal').onclick=function(e){if(e.target===el('reportModal'))closeReport();};
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(el('reportModal').classList.contains('open'))closeReport();else if(el('cardModal').classList.contains('open'))el('cardModal').classList.remove('open');}});
+  el('note').addEventListener('input',function(){el('patientPreview').textContent=el('note').value||'اكتب الخلاصة التي راجعتها واعتمدتها للمريض.';});
+
+  var t = restore();
+  if(t){
+    S.token = t;
+    api('doctor_cards', {}).then(function(r){
+      if(r.ok){ S.clinic = r.clinic || {}; showList(); }
+    }).catch(function(){});
+  }
+  window.__DOCSTATE = S;
+})();
+</script>
+</body>
+</html>

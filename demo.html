@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071b1e">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>معاينة حيّة آمنة — مثال اصطناعي</title>
+<style>
+:root{color-scheme:dark;--bg:#071b1e;--panel:#0d292e;--panel2:#102f34;--line:#214c50;--ink:#ecf8f4;--muted:#9bb9b4;--teal:#35d0bb;--gold:#f4c66a;--red:#ffc2b8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:radial-gradient(1000px 600px at 70% -15%,#174145 0,transparent 68%),var(--bg);color:var(--ink);font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif}
+body{padding:env(safe-area-inset-top) 14px calc(14px + env(safe-area-inset-bottom))}
+.shell{width:min(1120px,100%);margin:0 auto}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 4px 14px}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:43px;height:43px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#1d9e8d,#086c62);font-size:23px;box-shadow:0 8px 24px #0c8e7f40}
+h1{font-size:clamp(17px,3vw,23px);margin:0;font-weight:900}.sub{color:var(--muted);font-size:12px;margin:4px 0 0}
+.badge{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid #3e624d;background:#152e27;border-radius:999px;color:#d8f1d1;font-size:11px;font-weight:800;white-space:nowrap}.badge i{width:7px;height:7px;border-radius:50%;background:#86d779;box-shadow:0 0 10px #86d779;display:inline-block}
+.notice{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:14px;background:#1b2b20;border:1px solid #665330;color:#f4e6c6;font-size:12px;line-height:1.8;margin:0 0 13px}.notice strong{color:#ffe39d}
+.layout{display:grid;grid-template-columns:minmax(310px,.86fr) minmax(0,1.14fr);grid-template-areas:"viewer chat";gap:14px;align-items:stretch}
+.viewerCard,.chatCard{border:1px solid var(--line);background:linear-gradient(160deg,#0d272b,#0a2024);border-radius:18px;overflow:hidden;box-shadow:0 20px 55px #0003;min-width:0}
+.viewerCard{grid-area:viewer;display:flex;flex-direction:column;min-height:610px}.cardHead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-bottom:1px solid #1d4145}.cardTitle{font-size:13px;font-weight:900}.cardMeta{color:#8cb1aa;font-size:10px}.modelBox{position:relative;flex:1;min-height:500px;background:radial-gradient(70% 70% at 50% 45%,#192c43,#08111d 75%);overflow:hidden}.modelBox iframe{display:block;width:100%;height:100%;min-height:500px;border:0;background:#08111d}.modelState{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:25px;text-align:center;background:#08111df2;color:#dcece9;font-size:13px;line-height:1.9}.modelState[hidden]{display:none}.spinner{width:32px;height:32px;border:3px solid #31505d;border-top-color:var(--teal);border-radius:50%;animation:spin .85s linear infinite;margin:0 auto 9px}@keyframes spin{to{transform:rotate(360deg)}}
+.modelFoot{padding:9px 13px;color:#86aaa3;font-size:10px;line-height:1.7;border-top:1px solid #1d4145}
+.chatCard{grid-area:chat;display:flex;flex-direction:column;min-height:610px}.chatHead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-bottom:1px solid #1d4145}.chatHead b{font-size:13px}.localTag{font-size:10px;color:#9fe9d9;border:1px solid #286d63;background:#0e3732;border-radius:999px;padding:5px 8px;white-space:nowrap}
+.messages{padding:14px;display:flex;flex-direction:column;gap:10px;flex:1;overflow:auto;min-height:250px;max-height:480px}.bubble{max-width:90%;padding:10px 12px;border-radius:14px;font-size:12px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}.bubble.bot{align-self:flex-start;background:#14383a;border:1px solid #24595a;border-bottom-right-radius:5px}.bubble.user{align-self:flex-end;background:#0d756b;color:#f3fffc;border-bottom-left-radius:5px}.bubble.note{align-self:stretch;max-width:none;border:1px solid #574a2e;background:#24271e;color:#e7d8b2;font-size:10.5px}
+.samples{padding:0 14px 11px;display:flex;flex-wrap:wrap;gap:7px}.sample{border:1px solid #2b595a;background:#112f33;color:#cce9e3;border-radius:999px;padding:7px 10px;font:inherit;font-size:10px;cursor:pointer}.sample:hover{border-color:var(--teal);color:#fff}
+.entry{display:flex;gap:8px;padding:12px;border-top:1px solid #1d4145;background:#0b2326}.entry input{min-width:0;flex:1;border:1px solid #2a5558;background:#0a1d20;color:#effdfa;border-radius:12px;padding:11px 12px;font:inherit;font-size:12px;outline:none}.entry input:focus{border-color:var(--teal);box-shadow:0 0 0 3px #35d0bb22}.entry button{border:0;background:linear-gradient(145deg,#36d0b8,#0d897e);color:#05211e;border-radius:12px;padding:0 16px;font:inherit;font-size:11px;font-weight:900;cursor:pointer}.status{padding:9px 14px;color:#9fc1ba;font-size:10px;line-height:1.7;min-height:39px;background:#0a2023}.status strong{color:#9be9d8}
+.bottom{color:#6e918a;font-size:10px;line-height:1.8;padding:12px 3px 0;text-align:center}
+@media(max-width:820px){body{padding-inline:10px}.hero{align-items:flex-start}.badge{font-size:9px;padding:7px 8px}.layout{grid-template-columns:1fr;grid-template-areas:"viewer" "chat";gap:11px}.viewerCard{min-height:0}.modelBox{height:50vh;min-height:340px;flex:none}.modelBox iframe{min-height:340px}.modelFoot{font-size:9px}.chatCard{min-height:430px}.messages{max-height:350px;min-height:220px}}
+@media(max-width:420px){.logo{width:37px;height:37px}.sub{font-size:10px}.badge{white-space:normal;max-width:132px;line-height:1.4}.notice{font-size:10px;padding:10px}.modelBox{height:46vh;min-height:310px}.modelBox iframe{min-height:310px}.entry button{padding:0 12px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div class="brand"><div class="logo" aria-hidden="true">🫀</div><div><h1>معاينة حيّة آمنة</h1><p class="sub">مثال عملي: إجابة مكتوبة ← موضع تقريبي على المجسّم</p></div></div>
+    <div class="badge"><i></i> بيانات اصطناعية · بلا Telegram</div>
+  </header>
+  <div class="notice"><span aria-hidden="true">⚠️</span><div><strong>لا تكتب بيانات مريض حقيقية.</strong> هذه محاكاة واجهة محلية ببيانات اصطناعية؛ لا تتصل بالبوت أو قاعدة البيانات ولا تحفظ أو ترسل ما تكتبه. الإضاءة تقريبية للتوضيح وليست تشخيصاً أو تحديداً تشريحياً دقيقاً.</div></div>
+  <main class="layout">
+    <section class="viewerCard" aria-label="المجسم ثلاثي الأبعاد">
+      <div class="cardHead"><span class="cardTitle">🫀 نموذج القلب ثلاثي الأبعاد</span><span class="cardMeta">اسحب بإصبعك للدوران · قرّب بإصبعين</span></div>
+      <div class="modelBox"><iframe id="model" title="مجسم القلب التجريبي" loading="eager" referrerpolicy="no-referrer"></iframe><div class="modelState" id="modelState"><div><div class="spinner"></div>جارٍ تشغيل المجسّم…</div></div></div>
+      <div class="modelFoot">العلامة المضيئة تقريبية؛ نموذج العضو توضيحي ولا يحدد وجود مرض.</div>
+    </section>
+    <section class="chatCard" aria-label="محادثة تجريبية">
+      <div class="chatHead"><b>💬 مثال محادثة نصية</b><span class="localTag">محاكاة محلية فقط</span></div>
+      <div class="messages" id="messages" aria-live="polite">
+        <div class="bubble note">هذا مثال تفاعلي ثابت، وليس محادثة مع الذكاء الاصطناعي أو بوت Telegram.</div>
+        <div class="bubble bot">مرحباً! اكتب إجابة تجريبية تصف الموضع. مثال: «ألم في منتصف الصدر منذ ساعة». سأحرّك العلامة التقريبية على المجسّم فقط.</div>
+      </div>
+      <div class="samples">
+        <button type="button" class="sample" data-example="أشعر بألم في منتصف الصدر منذ ساعة">جرّب المثال العملي</button>
+        <button type="button" class="sample" data-example="ألم قريب من عضلة القلب">مثال: قرب القلب</button>
+      </div>
+      <form class="entry" id="replyForm"><input id="reply" maxlength="240" autocomplete="off" placeholder="اكتب وصفاً اصطناعياً للمثال…"><button type="submit">اعرض</button></form>
+      <div class="status" id="status">الموضع الحالي: <strong>الصدر</strong> (إضاءة توضيحية تقريبية).</div>
+    </section>
+  </main>
+  <footer class="bottom">المعاينة العامة مفتوحة لتسهيل التجربة فقط. مسار Telegram الحقيقي يبقى محمياً ويتطلب إطلاقاً موثّقاً من Telegram؛ هذه الصفحة لا تتجاوز تلك الحماية ولا تختبر الإرسال أو قاعدة البيانات.</footer>
+</div>
+<script>
+(function(){
+  'use strict';
+  var model=document.getElementById('model');
+  var modelState=document.getElementById('modelState');
+  var messages=document.getElementById('messages');
+  var input=document.getElementById('reply');
+  var status=document.getElementById('status');
+  var answerCount=0;
+  var modelReady=false;
+  var pageUrl=new URL('p3d-heart.html',location.href);
+  pageUrl.searchParams.set('q','0');
+  pageUrl.searchParams.set('part','الصدر');
+  model.src=pageUrl.toString();
+  var started=Date.now();
+
+  function normalize(text){
+    var s=String(text||'').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,'')
+      .replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
+    return s.replace(/[^\p{L}\p{N}]+/gu,' ').replace(/\s+/g,' ').trim();
+  }
+  var heartParts=[
+    {part:'الشرايين التاجية',terms:['الشرايين التاجية','الشريان التاجي','شريان تاجي']},
+    {part:'الصمام الأبهري',terms:['الصمام الأبهري','الصمام الابهر','الابهر']},
+    {part:'الصمام التاجي',terms:['الصمام التاجي','الميترالي']},
+    {part:'التامور',terms:['غشاء القلب','التامور']},
+    {part:'الأوردة',terms:['الاوردة','وريد']},
+    {part:'الصدر',terms:['منتصف الصدر','وسط الصدر','الصدر','صدري']},
+    {part:'عضلة القلب',terms:['عضلة القلب','القلب','قلبي']}
+  ];
+  function findPart(text){
+    var value=normalize(text);
+    for(var i=0;i<heartParts.length;i++){
+      var rule=heartParts[i], terms=rule.terms.slice().sort(function(a,b){return normalize(b).length-normalize(a).length;});
+      for(var j=0;j<terms.length;j++) if(value.indexOf(normalize(terms[j]))!==-1) return rule.part;
+    }
+    return '';
+  }
+  function addBubble(text,kind){
+    var node=document.createElement('div');
+    node.className='bubble '+kind;
+    node.textContent=text;
+    messages.appendChild(node);
+    messages.scrollTop=messages.scrollHeight;
+  }
+  function sendFocus(part){
+    try{
+      if(!model.contentWindow)return;
+      var target=location.origin==='null'?'*':location.origin;
+      model.contentWindow.postMessage({type:'clinic-ai-focus',part:part,q:answerCount},target);
+    }catch(_){ }
+  }
+  function handleAnswer(raw){
+    var text=String(raw||'').trim();
+    if(!text)return;
+    input.value='';
+    answerCount++;
+    addBubble(text,'user');
+    var part=findPart(text);
+    if(part){
+      sendFocus(part);
+      status.innerHTML='الموضع الحالي: <strong></strong> (إضاءة توضيحية تقريبية).';
+      status.querySelector('strong').textContent=part;
+      addBubble('في هذه المحاكاة التقطتُ موضعاً مذكوراً في النص: «'+part+'». نقلتُ العلامة التقريبية على المجسّم. لا أستنتج تشخيصاً.','bot');
+    }else{
+      status.textContent='لم يظهر في المثال اسم موضع تشريحي واضح؛ لم أغيّر العلامة.';
+      addBubble('لم أتعرف على موضع واضح من هذه العبارة. جرّب مثالاً مثل: «ألم في منتصف الصدر».','bot');
+    }
+    if(answerCount===1) addBubble('مثال للسؤال التالي في المحادثة: منذ متى بدأ الإحساس؟ (هذه الخطوة أيضاً محاكاة ثابتة).','bot');
+  }
+  document.getElementById('replyForm').addEventListener('submit',function(event){event.preventDefault();handleAnswer(input.value);});
+  document.querySelectorAll('[data-example]').forEach(function(button){
+    button.addEventListener('click',function(){handleAnswer(button.getAttribute('data-example')||'');});
+  });
+  function checkModel(){
+    try{
+      var win=model.contentWindow, doc=model.contentDocument;
+      var ready=!!(win&&win.__org&&win.__org.ready&&win.__org.ready());
+      if(ready){modelReady=true;modelState.hidden=true;return;}
+      var err=doc&&doc.getElementById('err');
+      if(err&&win.getComputedStyle(err).display!=='none'&&String(err.textContent||'').trim()){
+        modelState.textContent='تعذر بدء المجسّم في هذا المتصفح. '+String(err.textContent).slice(0,200);return;
+      }
+    }catch(_){ }
+    if(Date.now()-started>25000){modelState.innerHTML='<div>لم يبدأ WebGL بعد. جرّب فتح المعاينة في متصفح حديث يدعم WebGL.</div>';return;}
+    setTimeout(checkModel,300);
+  }
+  model.addEventListener('load',function(){setTimeout(checkModel,250);});
+  model.addEventListener('error',function(){modelState.textContent='تعذر تحميل صفحة النموذج من الحزمة المحلية.';});
+  setTimeout(checkModel,700);
+})();
+</script>
+</body>
+</html>

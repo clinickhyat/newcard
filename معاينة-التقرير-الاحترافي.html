@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>التقرير السريري الاحترافي — نموذج تصميم</title>
+<style>
+ :root{
+  --bg:#07171a; --card:#0c242a; --line:#17414a; --teal:#35d0bb; --gold:#ffcf5c;
+  --ink:#eafaf6; --muted:#8ab9b0; --red:#ff7a6b; --green:#5ee0a0;
+ }
+ *{box-sizing:border-box}
+ body{margin:0;background:radial-gradient(circle at 15% 0%,#0f3540 0,transparent 45%),var(--bg);color:var(--ink);
+  font-family:"Segoe UI",Tahoma,system-ui,"Noto Kufi Arabic",sans-serif;padding:14px}
+ .sheet{max-width:820px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;
+   box-shadow:0 22px 60px rgba(0,0,0,.55)}
+ /* ترويسة */
+ .head{display:flex;gap:12px;align-items:center;padding:16px 18px;background:linear-gradient(135deg,#0f766e,#0b3b36)}
+ .logo{width:54px;height:54px;border-radius:14px;background:#08201d;display:flex;align-items:center;justify-content:center;
+   font-size:26px;box-shadow:0 0 0 2px rgba(255,255,255,.15) inset}
+ .head h1{margin:0;font-size:16.5px}
+ .head .sub{font-size:11.5px;color:#cfeee7;margin-top:3px}
+ .head .meta{margin-right:auto;text-align:left;font-size:10.5px;color:#d6f2ec;line-height:1.7}
+ .sample-note{padding:9px 14px;background:#332a12;border-bottom:1px solid #6b551d;color:#ffdf84;font-size:10.5px;line-height:1.8}
+ /* شريط الحالة */
+ .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line)}
+ .stat{background:#0a1f24;padding:11px 10px;text-align:center}
+ .stat b{display:block;font-size:15px;margin-bottom:2px}
+ .stat span{font-size:10px;color:var(--muted);font-weight:800}
+ .urg{color:var(--gold)} .ok{color:var(--green)} .bad{color:var(--red)}
+ /* أقسام */
+ .sec{padding:14px 18px;border-top:1px solid var(--line)}
+ .sec h2{font-size:12.5px;margin:0 0 10px;color:var(--teal);display:flex;align-items:center;gap:7px}
+ .sec h2 .n{background:#0e3b35;border:1px solid #17695e;border-radius:7px;padding:1px 7px;font-size:10.5px;color:#8ef0dc}
+ /* التفاضل */
+ .hyp{margin-bottom:12px}
+ .hyp .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+ .hyp .name{font-weight:900;font-size:13px}
+ .hyp .pct{font-weight:900;font-size:12.5px;color:var(--gold)}
+ .bar{height:9px;background:#123039;border-radius:99px;overflow:hidden;margin:5px 0 4px;position:relative}
+ .bar i{display:block;height:100%;background:linear-gradient(90deg,#12a394,#ffcf5c);transition:width .3s}
+ .hyp .why{font-size:11px;color:var(--muted);line-height:1.7}
+ .hyp .refs{font-size:10px;color:#5f8b84;margin-top:3px}
+ /* أدلة */
+ .cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .box{background:#0a1f24;border:1px solid var(--line);border-radius:14px;padding:11px}
+ .box h3{margin:0 0 7px;font-size:11.5px;color:#9fe6d9}
+ .box ul{margin:0;padding-inline-start:16px;font-size:11.5px;line-height:1.9;color:#d5efea}
+ .box li.no{color:#ffb4a9}
+ .tag{display:inline-block;border-radius:999px;padding:3px 9px;font-size:10.5px;font-weight:900;margin:2px}
+ .tag.red{background:#3a1512;color:#ff9b90;border:1px solid #6b241d}
+ .tag.amber{background:#3a2f10;color:var(--gold);border:1px solid #6b551d}
+ .tag.teal{background:#0e3b35;color:#8ef0dc;border:1px solid #17695e}
+ /* خطة */
+ .plan{display:grid;gap:7px}
+ .step{display:flex;gap:9px;align-items:flex-start;background:#0a1f24;border:1px solid var(--line);border-radius:12px;padding:9px 11px}
+ .step .k{width:22px;height:22px;border-radius:7px;background:#12a394;color:#04211d;font-weight:900;font-size:11.5px;
+   display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+ .step p{margin:0;font-size:11.5px;line-height:1.75}
+ .step small{color:var(--muted);font-size:10.5px}
+ /* مراجع */
+ .refs-list{font-size:10.5px;color:#9dc3bc;line-height:2}
+ .refs-list b{color:#cfeee7}
+ /* أزرار */
+ .actions{display:flex;flex-wrap:wrap;gap:7px;padding:14px 18px;border-top:1px solid var(--line);background:#0a1f24;position:sticky;bottom:0}
+ .btn{flex:1 1 150px;border-radius:12px;padding:11px 12px;font-family:inherit;font-weight:900;font-size:12px;cursor:pointer;
+   border:1px solid var(--line);background:#123039;color:#d5efea;display:flex;align-items:center;justify-content:center;gap:6px}
+ .btn.primary{background:#12a394;color:#04211d;border-color:#12a394}
+ .btn.gold{background:#3a2f10;color:var(--gold);border-color:#6b551d}
+ .foot{padding:11px 18px;font-size:10px;color:#5f8b84;text-align:center;line-height:1.9}
+ /* وضع التعديل */
+ .editing [contenteditable="true"]{outline:1px dashed var(--teal);outline-offset:3px;border-radius:5px;background:rgba(53,208,187,.05)}
+ .sliders{display:none;margin-top:6px}
+ .editing .sliders{display:block}
+ .sliders input{width:100%;accent-color:#35d0bb}
+ .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0e3b35;border:1px solid #17695e;
+  color:#a8f4e4;padding:10px 16px;border-radius:12px;font-size:12px;font-weight:900;opacity:0;transition:.25s;pointer-events:none}
+ .toast.on{opacity:1;bottom:26px}
+ @media print{
+   body{background:#fff;color:#111;padding:0}
+   .sheet{box-shadow:none;border:0;border-radius:0;background:#fff}
+   .actions,.toast{display:none!important}
+   .head{background:#0f766e!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+   .sec h2{color:#0f766e}.hyp .pct{color:#b26a00}
+   .box,.step,.stat{background:#f4faf8!important;border-color:#cfe6e0!important;color:#111}
+   .hyp .why,.refs-list,.box ul{color:#333}
+ }
+</style></head><body>
+<div class="sheet" id="sheet">
+
+  <div class="head">
+    <div class="logo">🏥</div>
+    <div>
+      <h1 contenteditable="false">العيادة الذكية — المختبر التخصصي</h1>
+      <div class="sub" contenteditable="false">تقرير معاينة سريرية · سري للطبيب المعالج</div>
+    </div>
+    <div class="meta">
+      <div><b>د. عبدالله الكحلاني</b></div>
+      <div>استشاري القلب والأوعية</div>
+      <div>PV-2026-0190 · 15/12/2026 15:09</div>
+    </div>
+  </div>
+  <div class="sample-note">نموذج تصميم ببيانات اصطناعية بالكامل · لا يمثل مريضاً حقيقياً، ولا يُستخدم لاتخاذ قرار طبي أو وصف علاج.</div>
+
+  <div class="stats">
+    <div class="stat"><b class="urg">متوسطة</b><span>الأولوية</span></div>
+    <div class="stat"><b>6/10</b><span>مؤشر الخطورة</span></div>
+    <div class="stat"><b>88٪</b><span>ثقة التقدير</span></div>
+    <div class="stat"><b>9</b><span>إجابات المريض</span></div>
+  </div>
+
+  <div class="sec">
+    <div class="cols">
+      <div class="box"><h3>👤 المريض</h3>
+        <ul><li>الاسم: <b contenteditable="false">سهام صالح</b></li>
+        <li>العمر/الجنس: 54 · أنثى</li>
+        <li>الجوال: +966576651187</li>
+        <li>الشكوى: ألم صدري منتشر نحو الكتف الأيسر</li></ul>
+      </div>
+      <div class="box"><h3>🌡️ العلامات الحيوية</h3>
+        <ul><li>ضغط: <b>138/86</b> · نبض: <b>96</b></li>
+        <li>حرارة: 36.8 · تشبّع: 97٪</li>
+        <li>BMI: 29.4 · مدخّنة (20 علبة/سنة)</li></ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2><span class="n">①</span> التفاضل الاحتمالي — تحليل شامل</h2>
+
+    <div class="hyp" data-p="42">
+      <div class="row"><span class="name" contenteditable="false">نقص تروية قلبية مستقرة (Stable Ischemia)</span><span class="pct">42٪</span></div>
+      <div class="bar"><i style="width:42%"></i></div>
+      <div class="why">ألم مركزي ضاغط يمتد للكتف الأيسر · يزيد بالمجهود ويخفّ بالراحة · مدخّنة مع ضغط مزمن.</div>
+      <div class="refs">↳ ESC 2023 Chronic Coronary Syndromes · ACC/AHA 2021 Chest Pain</div>
+      <div class="sliders"><input type="range" min="0" max="100" value="42"></div>
+    </div>
+
+    <div class="hyp" data-p="26">
+      <div class="row"><span class="name" contenteditable="false">متلازمة الشريان التاجي الحادة (ACS)</span><span class="pct">26٪</span></div>
+      <div class="bar"><i style="width:26%"></i></div>
+      <div class="why">بداية حديثة (ساعات) · تعرّق بارد · ضيق نفس مصاحب ⇒ لا يمكن نفيه بلا تخطيط وتروبونين.</div>
+      <div class="refs">↳ ESC 2023 ACS · Fourth Universal Definition of MI (2018)</div>
+      <div class="sliders"><input type="range" min="0" max="100" value="26"></div>
+    </div>
+
+    <div class="hyp" data-p="14">
+      <div class="row"><span class="name" contenteditable="false">ارتجاع معدي مريئي (GERD)</span><span class="pct">14٪</span></div>
+      <div class="bar"><i style="width:14%"></i></div>
+      <div class="why">الألم يزيد بعد الطعام ويخفّ بالجلوس · لا علاقة واضحة بالمجهود.</div>
+      <div class="refs">↳ ACG 2022 GERD Guideline</div>
+      <div class="sliders"><input type="range" min="0" max="100" value="14"></div>
+    </div>
+
+    <div class="hyp" data-p="9">
+      <div class="row"><span class="name" contenteditable="false">تشنج مريئي / ألم جدار الصدر</span><span class="pct">9٪</span></div>
+      <div class="bar"><i style="width:9%"></i></div>
+      <div class="why">ألم متغيّر الشدة · لا إشعاع نمطي · يُستبعد بعد استبعاد القلب.</div>
+      <div class="refs">↳ Rome IV · ESC 2023 (non-cardiac chest pain)</div>
+      <div class="sliders"><input type="range" min="0" max="100" value="9"></div>
+    </div>
+
+    <div class="hyp" data-p="6">
+      <div class="row"><span class="name" contenteditable="false">انسداد رئوي (PE) — احتمال منخفض</span><span class="pct">6٪</span></div>
+      <div class="bar"><i style="width:6%"></i></div>
+      <div class="why">ضيق نفس بلا ألم جنبي واضح · لا خثار معروف · يُقيَّم بـWells/D-dimer.</div>
+      <div class="refs">↳ ESC 2019 Pulmonary Embolism</div>
+      <div class="sliders"><input type="range" min="0" max="100" value="6"></div>
+    </div>
+
+    <div class="hyp" data-p="3">
+      <div class="row"><span class="name" contenteditable="false">التهاب تاموري / أسباب أخرى</span><span class="pct">3٪</span></div>
+      <div class="bar"><i style="width:3%"></i></div>
+      <div class="why">لا حمى · لا ألم جنبي وضعي · يُستبعد بالإيكو.</div>
+      <div class="refs">↳ ESC 2015 Pericardial Diseases</div>
+      <div class="sliders"><input type="range" min="0" max="100" value="3"></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2><span class="n">②</span> الأدلة — مؤيدة ومعارضة</h2>
+    <div class="cols">
+      <div class="box"><h3>✔️ مؤيدة</h3><ul id="proList">
+        <li>ألم مركزي ضاغط</li><li>إشعاع إلى الكتف الأيسر</li><li>يزيد بالمجهود ويخفّ بالراحة</li>
+        <li>تعرّق بارد + ضيق نفس</li><li>مدخّنة · ضغط مزمن</li></ul></div>
+      <div class="box"><h3>✖️ معارضة / نفي مهم</h3><ul>
+        <li class="no">لا خفقان ولا ضربات غير منتظمة</li><li class="no">لا إغماء ولا فقدان وعي</li>
+        <li class="no">لا حرارة</li><li class="no">لا ألم جنبي وضعي</li></ul></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2><span class="n">③</span> علامات الإنذار</h2>
+    <span class="tag amber">ألم مستمر &gt; ٢٠ دقيقة</span>
+    <span class="tag amber">تعرّق بارد</span>
+    <span class="tag teal">لا علامات خطرة حالياً</span>
+  </div>
+
+  <div class="sec">
+    <h2><span class="n">④</span> الفحوص المطلوبة — بترتيب الأولوية</h2>
+    <div class="plan">
+      <div class="step"><div class="k">1</div><p><b>ECG 12-lead فوراً</b><br><small>يُميّز ACS عن الأسباب الأخرى — لا يتأخر</small></p></div>
+      <div class="step"><div class="k">2</div><p><b>تروبونين عالي الحساسية (0h/1h)</b><br><small>ESC 2023 algorithm</small></p></div>
+      <div class="step"><div class="k">3</div><p><b>إيكو قلب · صورة دم · وظائف كلى · K⁺ · سكر تراكمي</b></p></div>
+      <div class="step"><div class="k">4</div><p><b>اختبار مجهود أو CTA تاجي</b><br><small>حسب نتيجة الخطوات ١–٣ ودرجة HEART</small></p></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2><span class="n">⑤</span> الخطة العلاجية المقترحة</h2>
+    <div class="plan">
+      <div class="step"><div class="k">أ</div><p><b>اليوم:</b> مراقبة + ECG + تروبونين · Aspirin 300mg عند عدم وجود مانع<br><small>لا نترات إن كان الضغط منخفضاً</small></p></div>
+      <div class="step"><div class="k">ب</div><p><b>خلال ٢٤ ساعة:</b> مراجعة عاجلة إن تكرّر الألم أو طال &gt; ٢٠ دقيقة</p></div>
+      <div class="step"><div class="k">ج</div><p><b>خلال أسبوع:</b> ضبط الضغط · إقلاع عن التدخين · statin حسب LDL</p></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2><span class="n">⑥</span> المراجع المعتمدة</h2>
+    <div class="refs-list">
+      <b>ESC 2023</b> — Chronic Coronary Syndromes · <b>ESC 2023</b> — Acute Coronary Syndromes<br>
+      <b>ACC/AHA 2021</b> — Evaluation of Chest Pain · <b>NICE CG95</b> — Recent-onset chest pain<br>
+      <b>ACG 2022</b> — GERD · <b>ESC 2019</b> — Pulmonary Embolism · <b>Rome IV</b> — Functional GI
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn" id="editBtn">✏️ تعديل التقرير</button>
+    <button class="btn gold" id="probBtn">🎚️ تعديل الاحتمالات</button>
+    <button class="btn" id="printBtn">🖨️ طباعة</button>
+    <button class="btn" id="saveBtn">💾 تنزيل نسخة HTML</button>
+    <button class="btn primary" id="closeBtn">↩️ إغلاق / عودة</button>
+  </div>
+
+  <div class="foot">
+    عرض تصميمي تجريبي فقط — كل الأسماء والأرقام والنتائج اصطناعية. ليس تقريراً سريرياً حقيقياً ولا يرسل بيانات لأي جهة.<br>
+    جميع الحقوق محفوظة © · إدارة النظام: smartclinic1997@gmail.com
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var sheet=document.getElementById('sheet'), toastEl=document.getElementById('toast');
+  function toast(t){ toastEl.textContent=t; toastEl.classList.add('on'); setTimeout(function(){toastEl.classList.remove('on');},1800); }
+  var editing=false;
+  document.getElementById('editBtn').onclick=function(){
+    editing=!editing;
+    sheet.classList.toggle('editing',editing);
+    sheet.querySelectorAll('[contenteditable]').forEach(function(e){ e.setAttribute('contenteditable', editing?'true':'false'); });
+    this.textContent=editing?'✔️ إنهاء التعديل':'✏️ تعديل التقرير';
+    toast(editing?'وضع التعديل مفعّل — عدّل أي نص':'تم إنهاء التعديل');
+  };
+  document.getElementById('probBtn').onclick=function(){
+    var on=sheet.classList.toggle('prob-mode');
+    sheet.classList.toggle('editing', on); // يُظهر المنزلقات
+    toast(on?'اسحب لتعديل الاحتمالات':'أُغلق تعديل الاحتمالات');
+  };
+  sheet.querySelectorAll('.sliders input').forEach(function(r){
+    r.oninput=function(){
+      var hyp=r.closest('.hyp'), v=+r.value;
+      hyp.querySelector('.bar i').style.width=v+'%';
+      hyp.querySelector('.pct').textContent=v+'٪';
+      r.setAttribute('value',String(v));
+    };
+  });
+  document.getElementById('printBtn').onclick=function(){ toast('جارٍ فتح نافذة الطباعة…'); setTimeout(function(){window.print();},350); };
+  document.getElementById('saveBtn').onclick=function(){
+    var html='<!DOCTYPE html>'+document.documentElement.outerHTML;
+    var blob=new Blob([html],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download='معاينة-التقرير-الاحترافي.html';document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url);},1000);toast('تم تنزيل نسخة HTML من هذا النموذج');
+  };
+  document.getElementById('closeBtn').onclick=function(){
+    if(window.history.length>1){window.history.back();return;}
+    toast('لا توجد صفحة سابقة؛ أغلق هذا التبويب من المتصفح.');
+  };
+})();
+</script></body></html>

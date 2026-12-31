@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b665f">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>بطاقة المعاينة الاحترافية</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{color-scheme:light;--ink:#153431;--muted:#6a817c;--line:#d9e9e4;--paper:#f2f8f5;--teal:#0e756b;--teal2:#0a5157;--mint:#dff3ed;--gold:#f3d88a;--warn:#755c22;--danger:#9f3d36}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:radial-gradient(circle at 90% 0,#d8efe8 0,transparent 35%),#edf5f2;color:var(--ink);font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif}
+body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+button{font:inherit}
+[hidden]{display:none!important}
+.gate{min-height:100dvh;display:grid;place-items:center;padding:20px}
+.gatebox{width:min(100%,430px);padding:25px 20px;border:1px solid var(--line);border-radius:22px;background:#fff;text-align:center;box-shadow:0 18px 50px #183c3318}
+.gate-icon{width:64px;height:64px;margin:0 auto 10px;display:grid;place-items:center;border-radius:20px;background:#e8f5f0;font-size:32px}
+.gatebox h1{font-size:20px;margin:7px 0}.gatebox p{font-size:13px;color:var(--muted);line-height:1.95;margin:8px 0 0}.gate-error{margin-top:12px;padding:10px 12px;border:1px solid #f0d6d2;border-radius:12px;background:#fff3f1;color:var(--danger);font-size:12px;line-height:1.8}
+.gate-retry{display:inline-flex;margin-top:14px;padding:10px 16px;border:0;border-radius:12px;background:var(--teal);color:#fff;font-weight:900;cursor:pointer}
+.app{width:min(100%,920px);margin:0 auto;padding:12px 13px 24px;display:flex;flex-direction:column;gap:12px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 15px;border-radius:18px;background:linear-gradient(125deg,#0d766c,#104e58);color:white;box-shadow:0 12px 28px #0c514218}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}.mark{width:44px;height:44px;flex:none;border-radius:15px;background:#ffffff20;border:1px solid #ffffff45;display:grid;place-items:center;font-size:24px}.brand small{display:block;color:#c9ece5;font-size:10px;font-weight:800}.brand strong{display:block;max-width:560px;margin-top:2px;font-size:15px;line-height:1.5;overflow-wrap:anywhere}.safe{flex:none;border:1px solid #b6e4d8;background:#064c4a8c;color:#e9fff8;border-radius:999px;padding:7px 10px;font-size:10px;font-weight:900}
+.card{overflow:hidden;border:1px solid #d5e7e1;border-radius:22px;background:#fff;box-shadow:0 18px 48px #163b3215}
+.intro{padding:20px 21px 17px;background:linear-gradient(125deg,#f9fcfb,#eaf5f1);border-bottom:1px solid var(--line)}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;border:1px solid #c7e3da;background:#e2f3ee;color:#0c665e;border-radius:999px;padding:6px 10px;font-size:10px;font-weight:950}
+.headline{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-top:11px}.headline h1{margin:0;color:var(--teal2);font-size:clamp(22px,4vw,31px);line-height:1.45}.headline p{max-width:620px;margin:5px 0 0;color:#607a74;font-size:12px;line-height:1.9}.type-chip{display:inline-flex;align-items:center;gap:7px;flex:none;border:1px solid #bbded4;background:#fff;border-radius:999px;padding:8px 12px;color:#145f57;font-size:12px;font-weight:950;white-space:nowrap}
+.identity{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:9px;margin-top:16px}.idcell{min-width:0;padding:10px 12px;border:1px solid #d9e9e4;border-radius:13px;background:#fff}.idcell span{display:block;color:var(--muted);font-size:10px;font-weight:900}.idcell strong{display:block;margin-top:4px;font-size:13px;font-weight:950;overflow-wrap:anywhere}.idcell code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;direction:ltr;display:inline-block;font-size:12px;letter-spacing:.2px}
+.booking-panel{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:12px;padding:12px 14px;border:1px solid #c8e2d9;border-radius:16px;background:linear-gradient(120deg,#f2faf6,#e6f4ef)}.booking-copy{display:flex;flex-direction:column;gap:4px;min-width:0}.booking-copy strong{font-size:13px;color:#145c54}.booking-copy span{font-size:10px;color:#607a74;line-height:1.7}.booking-link{display:inline-flex;align-self:flex-start;margin-top:4px;padding:8px 13px;border-radius:10px;background:#0e7167;color:#fff;text-decoration:none;font-size:11px;font-weight:950}.booking-qr{width:88px;height:88px;flex:none;padding:4px;border:1px solid #d2e6df;border-radius:12px;background:#fff;object-fit:contain}.booking-qr[hidden]{display:none}.booking-qr-note{font-size:9px;color:#718782}
+.body-grid{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(300px,.97fr);gap:13px;padding:14px}
+.panel{min-width:0;border:1px solid var(--line);border-radius:17px;overflow:hidden;background:#fcfefd}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;background:#eff7f4;border-bottom:1px solid #deece7}.panel-head h2{font-size:13px;margin:0}.panel-head span{font-size:10px;color:var(--muted);font-weight:800;text-align:left}
+.art-area{padding:12px;background:radial-gradient(circle at 50% 42%,#f8fcfa,#edf5f1 75%)}.art-frame{position:relative;overflow:hidden;isolation:isolate;width:100%;aspect-ratio:1.55/1;min-height:205px;border-radius:15px;border:1px solid #28595a;background:#0b292c}.art-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.art-shade{position:absolute;inset:0;background:linear-gradient(180deg,#06262912,transparent 42%,#031a1caa);pointer-events:none}.art-caption{position:absolute;right:10px;left:10px;bottom:10px;padding:8px 10px;border:1px solid #b2e5d955;border-radius:11px;background:#082b2de0;color:#f2fffb;text-align:center;font-size:11px;font-weight:900;backdrop-filter:blur(5px)}
+.art-note{padding:0 13px 11px;color:#6c807b;font-size:10px;line-height:1.8;text-align:center}
+.action-row{display:flex;gap:8px;padding:0 12px 12px}.action{flex:1;min-height:42px;border:1px solid #0c6e64;border-radius:12px;background:#0e7167;color:#fff;font-size:11px;font-weight:950;cursor:pointer}.action.secondary{background:#fff;color:#155f56;border-color:#c7dfd8}.action:disabled{cursor:not-allowed;background:#e8eeec;color:#7b8d88;border-color:#d9e3df}
+.viewer{position:relative;margin:0 12px 12px;overflow:hidden;min-height:380px;height:min(58vh,560px);border-radius:15px;border:1px solid #cbded7;background:#0c2422}.viewer iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0c2422}.viewer-state{position:absolute;z-index:2;inset:0;display:grid;place-items:center;padding:18px;text-align:center;color:#dff7ee;font-size:12px;line-height:1.9;background:#0c2422dd;pointer-events:none}.viewer-state.error{color:#ffe7df;background:#2d1715e8}
+.service-content{padding:13px}.service-list{display:grid;grid-template-columns:1fr;gap:8px}.service-item{display:flex;align-items:flex-start;gap:9px;padding:10px 11px;border:1px solid #d8e8e2;border-radius:12px;background:#fff}.service-icon{width:28px;height:28px;flex:none;display:grid;place-items:center;border-radius:9px;background:#e5f4ef;color:#0e7167;font-size:14px}img.service-icon{object-fit:cover}.service-info{min-width:0;flex:1}.service-name{font-size:12px;font-weight:950;line-height:1.6;overflow-wrap:anywhere}.service-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;color:var(--muted);font-size:10px}.service-meta span{border-radius:999px;background:#f1f6f4;padding:3px 7px}.empty{padding:15px;border:1px dashed #c7dcd5;border-radius:13px;background:#f9fcfb;color:#6b807a;font-size:11px;line-height:1.8;text-align:center}
+.record{margin:0 13px 13px;padding:12px;border:1px solid #dcebe6;border-radius:14px;background:#f8fcfa}.record h3{margin:0 0 7px;font-size:12px}.record ul{padding:0 17px 0 0;margin:0;display:grid;gap:5px;color:#395e57;font-size:11px;line-height:1.7}.record small{display:block;margin-top:7px;color:var(--muted);font-size:10px;line-height:1.8}
+.footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:11px 15px;border-top:1px solid #e0ece7;background:#f7faf8;color:#667d77;font-size:10px;line-height:1.9}.footer strong{color:#385f58}.disclaimer{margin:0 13px 13px;padding:10px 12px;border:1px solid #e8d9aa;border-radius:12px;background:#fff9e8;color:var(--warn);font-size:10px;line-height:1.9}
+@media(max-width:700px){.app{padding:9px 9px 18px}.body-grid{grid-template-columns:1fr;padding:10px}.identity{grid-template-columns:1fr 1fr}.idcell:first-child{grid-column:1/-1}.booking-panel{align-items:flex-start}.booking-qr{width:78px;height:78px}.safe{font-size:9px}.headline{display:block}.type-chip{margin-top:10px}.art-frame{aspect-ratio:1.4/1;min-height:220px}}
+@media(max-width:410px){.topbar{padding:11px}.brand strong{font-size:13px}.safe{max-width:102px;text-align:center;white-space:normal}.identity{gap:6px}.idcell{padding:9px}.action-row{flex-direction:column}.viewer{min-height:330px;height:54vh}}
+</style>
+</head>
+<body>
+<div class="gate" id="gate">
+  <section class="gatebox" aria-live="polite">
+    <div class="gate-icon">🔐</div>
+    <h1>افتح البطاقة من داخل Telegram</h1>
+    <p id="gateMessage">بيانات العيادة والمريض لا تظهر من الرابط وحده. افتح زر البطاقة الذي أرسله بوت العيادة.</p>
+    <div class="gate-error" id="gateError" hidden></div>
+    <button class="gate-retry" id="retry" type="button" hidden>إعادة المحاولة</button>
+  </section>
+</div>
+<main class="app" id="app" hidden>
+  <header class="topbar">
+    <div class="brand"><div class="mark" id="brandIcon" aria-hidden="true">🩺</div><div><small>العيادة الذكية · بطاقة معاينة</small><strong id="clinicNameTop">جارٍ التحقق من العيادة…</strong></div></div>
+    <span class="safe">🔒 جلسة Telegram موثقة</span>
+  </header>
+  <article class="card">
+    <section class="intro">
+      <span class="eyebrow">🧾 بطاقة احترافية · بيانات من الجلسة الموثقة</span>
+      <div class="headline">
+        <div><h1 id="cardTitle">بطاقة المعاينة</h1><p>ملخص تعريفي وخدمات العيادة، مع مجسّم تشريحي تفاعلي للتوضيح. لا تعرض البطاقة تشخيصًا أو خطة علاج.</p></div>
+        <span class="type-chip"><span id="typeIcon">🩺</span><span id="typeLabel">جارٍ التحميل</span></span>
+      </div>
+      <div class="identity">
+        <div class="idcell"><span>اسم العيادة</span><strong id="clinicName">—</strong></div>
+        <div class="idcell"><span>اسم المريض</span><strong id="patientName">—</strong></div>
+        <div class="idcell"><span>رقم المتابعة</span><strong><code id="previewNo">—</code></strong></div>
+      </div>
+      <section class="booking-panel" id="bookingPanel" hidden aria-label="باركود العيادة ورابط الحجز">
+        <div class="booking-copy"><strong>باركود العيادة والحجز</strong><span>امسح الرمز لبدء الحجز، أو افتح رابط البوت مباشرة.</span><a class="booking-link" id="bookingLink" href="#" target="_blank" rel="noopener noreferrer">فتح رابط الحجز</a><span class="booking-qr-note" id="bookingQrNote">لا يتضمن الرمز بيانات المريض.</span></div>
+        <img class="booking-qr" id="bookingQr" alt="QR رابط الحجز الخاص بالعيادة" loading="lazy">
+      </section>
+    </section>
+    <section class="body-grid">
+      <section class="panel" aria-label="المجسم التشريحي">
+        <header class="panel-head"><h2 id="modelHeading">منطقة المعاينة</h2><span>توضيح تعليمي</span></header>
+        <div class="art-area"><div class="art-frame"><img id="organImage" alt="صورة تشريحية توضيحية مولّدة للمعاينة" loading="lazy"><div class="art-shade" aria-hidden="true"></div><div class="art-caption" id="artCaption">صورة توضيحية مولّدة — ليست صورة سريرية</div></div></div>
+        <div class="art-note">هذه صورة توضيحية مولّدة لتصميم البطاقة، وليست صورة مريض أو فحصًا طبيًا.</div>
+        <div class="action-row"><button class="action" id="openModel" type="button" disabled>جارٍ تجهيز المجسّم ثلاثي الأبعاد…</button><button class="action secondary" id="closeModel" type="button" hidden>إخفاء المجسّم</button></div>
+        <div class="viewer" id="viewer" hidden><div class="viewer-state" id="viewerState">اضغط زر المجسّم لبدء التحميل.</div></div>
+      </section>
+      <section class="panel" aria-label="خدمات العيادة">
+        <header class="panel-head"><h2>الخدمات المسجّلة في العيادة</h2><span id="serviceStatus">جارٍ التحقق…</span></header>
+        <div class="service-content"><div class="service-list" id="clinicServices"><div class="empty">جارٍ تحميل الخدمات من خادم العيادة…</div></div></div>
+        <section class="record" id="recordPanel" hidden><h3>خدمات مرتبطة برقم المتابعة</h3><ul id="recordServices"></ul><small>هذه المعلومات للعرض الأولي؛ الطبيب يراجعها قبل اعتماد أي إجراء.</small></section>
+        <div class="disclaimer">قائمة الخدمات مصدرها سجل العيادة عند توفره. لا يعني ظهور خدمة أنها مناسبة لحالتك أو أن موعدًا قد حُجز.</div>
+      </section>
+    </section>
+    <footer class="footer"><span><strong>تنبيه:</strong> المعاينة للتوضيح ولا تغني عن فحص الطبيب.</span><span id="dateDisplay">تاريخ المتابعة: —</span></footer>
+  </article>
+</main>
+<script>
+(function(){
+  'use strict';
+  var API_BASE='https://ebuumyqofptnjjaujlyd.supabase.co/functions/v1/telegram-bot';
+  var TYPES={
+    heart:{label:'القلب',icon:'🫀',focus:'منطقة القلب',image:'professional-card-assets/heart.jpg'},
+    brain:{label:'الدماغ والأعصاب',icon:'🧠',focus:'منطقة الرأس',image:'professional-card-assets/brain.jpg'},
+    lung:{label:'الرئة والصدر',icon:'🫁',focus:'منطقة الصدر',image:'professional-card-assets/lung.jpg'},
+    liver:{label:'الكبد',icon:'🟤',focus:'أعلى البطن',image:'professional-card-assets/liver.jpg'},
+    kidney:{label:'الكلى',icon:'🫘',focus:'منطقة الكليتين',image:'professional-card-assets/kidney.jpg'},
+    intestine:{label:'الأمعاء والجهاز الهضمي',icon:'〰️',focus:'منطقة البطن',image:'professional-card-assets/intestine.jpg'},
+    pancreas:{label:'البنكرياس',icon:'🟠',focus:'أعلى البطن',image:'professional-card-assets/pancreas.jpg'},
+    eye:{label:'العين',icon:'👁️',focus:'منطقة العين',image:'professional-card-assets/eye.jpg'},
+    skin:{label:'الجلد',icon:'🟣',focus:'منطقة الجلد',image:'professional-card-assets/skin.jpg'}
+  };
+  var query=new URLSearchParams(location.search);
+  var clinicId=query.get('clinic_id')||query.get('cid')||'';
+  var typeHint=String(query.get('type')||query.get('clinic_type')||'').trim().toLowerCase();
+  var previewNoHint=String(query.get('preview_no')||'').trim().slice(0,40);
+  var tg=window.Telegram&&window.Telegram.WebApp?window.Telegram.WebApp:null;
+  var initData=tg&&typeof tg.initData==='string'?tg.initData:'';
+  var profile=null, modelUrl='', savedCard=null;
+  var gate=document.getElementById('gate'), app=document.getElementById('app');
+  function gateError(message){
+    gate.hidden=false;app.hidden=true;
+    var box=document.getElementById('gateError');box.textContent=String(message||'تعذر تحميل البطاقة.');box.hidden=false;
+    document.getElementById('retry').hidden=false;
+  }
+  function apiUrl(action){var u=new URL(API_BASE);u.search='';u.hash='';u.searchParams.set('action',action);return u.toString();}
+  function post(action,body){
+    return fetch(apiUrl(action),{method:'POST',headers:{'Content-Type':'application/json','x-telegram-init-data':initData},body:JSON.stringify(body||{}),cache:'no-store',credentials:'omit'})
+      .then(function(response){return response.json().then(function(data){if(!response.ok||!data||data.ok!==true)throw new Error(data&&data.error?data.error:'تعذر التحقق من الخادم.');return data;});});
+  }
+  function postServiceCatalog(body){
+    return fetch('https://ebuumyqofptnjjaujlyd.supabase.co/functions/v1/clinic-service-catalog',{method:'POST',headers:{'Content-Type':'application/json','x-telegram-init-data':initData},body:JSON.stringify(Object.assign({action:'patient_list'},body||{})),cache:'no-store',credentials:'omit'})
+      .then(function(response){return response.json().then(function(data){if(!response.ok||!data||data.ok!==true)throw new Error(data&&data.error?data.error:'تعذر تحميل قائمة خدمات العيادة.');return data;});});
+  }
+  function text(id,value){document.getElementById(id).textContent=String(value==null?'':value);}
+  function safeType(type){return Object.prototype.hasOwnProperty.call(TYPES,type)?type:'';}
+  function renderClinicBooking(raw){
+    var panel=document.getElementById('bookingPanel'),link=document.getElementById('bookingLink'),qr=document.getElementById('bookingQr'),note=document.getElementById('bookingQrNote');
+    try{
+      var url=new URL(String(raw||''));
+      var start=url.searchParams.get('start')||'';
+      if(url.protocol!=='https:'||url.hostname!=='t.me'||url.username||url.password||url.hash||!/^\/[A-Za-z0-9_]{5,32}$/.test(url.pathname)||!/^c_[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(start))return false;
+      link.href=url.toString();
+      qr.hidden=false;
+      qr.src='https://api.qrserver.com/v1/create-qr-code/?size=256x256&color=0B3B36&bgcolor=FFFFFF&margin=2&data='+encodeURIComponent(url.toString());
+      qr.onerror=function(){qr.hidden=true;note.textContent='تعذر تحميل صورة QR؛ رابط الحجز المباشر ما زال متاحاً.';};
+      qr.onload=function(){note.textContent='لا يتضمن الرمز بيانات المريض.';};
+      panel.hidden=false;
+      return true;
+    }catch(_){return false;}
+  }
+  function validateModelUrl(raw,type){
+    try{
+      var base=new URL('./',location.href);
+      var target=new URL(String(raw||''),location.href);
+      var expected=base.pathname.replace(/\/*$/,'/')+'p3d-'+type+'.html';
+      if(target.origin!==base.origin||target.pathname!==expected)throw new Error('المجسّم غير مرتبط بصفحة المعاينة الحالية.');
+      var q=Number.parseInt(target.searchParams.get('q')||'0',10);
+      var part=String(target.searchParams.get('part')||'').slice(0,80);
+      target.search='';
+      target.searchParams.set('q',String(Math.max(0,Math.min(12,Number.isFinite(q)?q:0))));
+      if(part)target.searchParams.set('part',part);
+      return target.toString();
+    }catch(_){return '';}
+  }
+  function serviceLabel(value,serviceById){
+    if(value&&typeof value==='object'){
+      var label=String(value.label||value.name||'').trim();
+      if(label)return label.slice(0,120);
+      var objectId=String(value.id||value.code||'');
+      if(objectId&&serviceById[objectId])return serviceById[objectId];
+      return 'خدمة مسجّلة';
+    }
+    var raw=String(value||'').trim();
+    if(!raw)return '';
+    if(serviceById[raw])return serviceById[raw];
+    if(/^[0-9a-f]{8}-[0-9a-f-]{20,}$/i.test(raw))return 'خدمة مسجّلة';
+    return raw.slice(0,120);
+  }
+  function renderServices(rows,loaded){
+    var host=document.getElementById('clinicServices');host.textContent='';
+    var status=document.getElementById('serviceStatus');
+    if(!loaded){status.textContent='غير متاحة الآن';var unavailable=document.createElement('div');unavailable.className='empty';unavailable.textContent='لم تُحمّل قائمة الخدمات من الخادم. لن نعرض خدمات تجريبية.';host.appendChild(unavailable);return {};}
+    if(!Array.isArray(rows)||!rows.length){status.textContent='لا توجد خدمات نشطة';var none=document.createElement('div');none.className='empty';none.textContent='لا توجد خدمات نشطة مسجّلة لهذه العيادة حاليًا.';host.appendChild(none);return {};}
+    var byId={};
+    rows.slice(0,30).forEach(function(item){
+      if(!item||typeof item!=='object')return;
+      var id=String(item.id||'').slice(0,100),name=String(item.name||'').trim().slice(0,120);
+      if(!name)return;
+      if(id)byId[id]=name;
+      var row=document.createElement('article');row.className='service-item';
+      var iconData=String(item.icon_data||'');var icon;if(/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(iconData)){icon=document.createElement('img');icon.className='service-icon';icon.alt='';icon.loading='lazy';icon.decoding='async';icon.src=iconData;}else{icon=document.createElement('span');icon.className='service-icon';icon.textContent='✚';}
+      var info=document.createElement('div');info.className='service-info';
+      var label=document.createElement('div');label.className='service-name';label.textContent=name;info.appendChild(label);
+      var meta=[];
+      if(item.price!==null&&item.price!==undefined&&String(item.price).trim()!=='')meta.push('السعر المسجّل: '+String(item.price).slice(0,32));
+      var duration=Number(item.duration_minutes);if(Number.isFinite(duration)&&duration>0&&duration<=1440)meta.push('المدة: '+duration+' دقيقة');
+      if(meta.length){var metaBox=document.createElement('div');metaBox.className='service-meta';meta.forEach(function(part){var badge=document.createElement('span');badge.textContent=part;metaBox.appendChild(badge);});info.appendChild(metaBox);}
+      row.appendChild(icon);row.appendChild(info);host.appendChild(row);
+    });
+    if(!host.firstChild){status.textContent='لا توجد خدمات نشطة';var fallback=document.createElement('div');fallback.className='empty';fallback.textContent='لا توجد خدمات نشطة مسجّلة لهذه العيادة حاليًا.';host.appendChild(fallback);return {};}
+    status.textContent='من سجل العيادة';
+    return byId;
+  }
+  function renderSavedCard(card,serviceById){
+    if(!card||!Array.isArray(card.services)||!card.services.length)return;
+    var host=document.getElementById('recordServices'),panel=document.getElementById('recordPanel');host.textContent='';
+    card.services.slice(0,20).forEach(function(value){var label=serviceLabel(value,serviceById);if(!label)return;var li=document.createElement('li');li.textContent=label;host.appendChild(li);});
+    if(host.firstChild)panel.hidden=false;
+  }
+  function showModel(){
+    var button=document.getElementById('openModel'),viewer=document.getElementById('viewer'),closeButton=document.getElementById('closeModel');
+    if(!modelUrl){button.disabled=true;button.textContent='المجسّم غير متاح من الخادم';return;}
+    button.disabled=false;button.textContent='🧠 شاهد المجسّم الحي ثلاثي الأبعاد';
+    button.onclick=function(){
+      viewer.hidden=false;button.hidden=true;closeButton.hidden=false;viewer.textContent='';
+      var state=document.createElement('div');state.className='viewer-state';state.id='viewerState';state.textContent='جارٍ فتح صفحة المجسّم… قد يحتاج التحميل بضع لحظات.';viewer.appendChild(state);
+      var frame=document.createElement('iframe');frame.title='مجسّم تشريحي تفاعلي';frame.loading='eager';frame.referrerPolicy='no-referrer';frame.allow='fullscreen';
+      frame.onerror=function(){state.hidden=false;state.className='viewer-state error';state.textContent='تعذر تحميل صفحة المجسّم. تحقق من الاتصال ثم أعد فتح البطاقة داخل Telegram.';};
+      frame.onload=function(){window.setTimeout(function(){
+        try{
+          var doc=frame.contentDocument,canvas=doc&&doc.querySelector('canvas');
+          if(!canvas){state.hidden=false;state.className='viewer-state error';state.textContent='فُتحت صفحة المجسّم، لكن لم يظهر عنصر الرسم ثلاثي الأبعاد.';return;}
+          state.hidden=true;
+        }catch(_){state.hidden=false;state.className='viewer-state error';state.textContent='تعذر فحص تشغيل المجسّم على هذا الجهاز.';}
+      },900);};
+      viewer.appendChild(frame);frame.src=modelUrl;
+    };
+    closeButton.onclick=function(){
+      var frame=viewer.querySelector('iframe');if(frame)frame.src='about:blank';
+      viewer.textContent='';viewer.hidden=true;button.hidden=false;closeButton.hidden=true;
+    };
+  }
+  function start(){
+    document.getElementById('retry').onclick=function(){location.reload();};
+    if(typeHint==='dental'){gateError('بطاقة الأسنان لها بطاقتها التفاعلية الخاصة. أعد فتح زر الأسنان من بوت العيادة.');return;}
+    if(!safeType(typeHint)){gateError('نوع القسم غير محدد في الرابط. افتح البطاقة من الزر الذي أرسله بوت العيادة.');return;}
+    if(!initData){gateError('يلزم فتح هذه البطاقة من داخل Telegram للتحقق من العيادة والمريض.');return;}
+    try{if(tg&&typeof tg.ready==='function')tg.ready();if(tg&&typeof tg.expand==='function')tg.expand();}catch(_){}
+    post('miniapp_bootstrap',{clinic_id:clinicId,clinic_type:typeHint,q:0,part:''}).then(function(result){
+      profile=result;
+      var verifiedType=safeType(String(result.clinic_type||''));
+      if(!verifiedType||verifiedType!==typeHint)throw new Error('التخصص الذي تم التحقق منه لا يطابق رابط البطاقة. أعد فتحها من بوت العيادة.');
+      if(verifiedType==='dental')throw new Error('استخدم بطاقة الأسنان التفاعلية من زر الأسنان.');
+      text('clinicNameTop',result.clinic&&result.clinic.name||'العيادة');
+      text('clinicName',result.clinic&&result.clinic.name||'العيادة');
+      text('patientName',result.patient_name||'عميلنا العزيز');
+      var displayClinicType=String(result.clinic_type_ar||TYPES[verifiedType].label).trim()||'أخرى';
+      text('typeLabel',displayClinicType);text('typeIcon',TYPES[verifiedType].icon);text('brandIcon',TYPES[verifiedType].icon);
+      text('cardTitle','بطاقة معاينة '+displayClinicType);
+      if(!renderClinicBooking(result.clinic_booking_url))throw new Error('رابط حجز العيادة غير متاح. افتح البطاقة بعد ضبط بوت الحجز الخاص بالعيادة.');
+      text('modelHeading',TYPES[verifiedType].focus+' · معاينة تفاعلية');
+      text('artCaption',TYPES[verifiedType].focus+' · صورة توضيحية مولّدة للمعاينة');
+      var image=document.getElementById('organImage');image.src=new URL(TYPES[verifiedType].image,location.href).toString();image.alt='تصوير تشريحي توضيحي مولّد للمعاينة: '+TYPES[verifiedType].label+'؛ ليس تصويرًا سريريًا';
+      return postServiceCatalog({clinic_id:String(result.clinic&&result.clinic.id||clinicId),clinic_type:verifiedType}).then(function(catalog){
+        result.services=Array.isArray(catalog.services)?catalog.services:[];
+        result.services_loaded=true;
+        if(previewNoHint){
+          return post('preview_card_get',{preview_no:previewNoHint,clinic_id:String(result.clinic&&result.clinic.id||clinicId),clinic_type:verifiedType}).then(function(cardResult){
+            savedCard=cardResult.card||null;
+            if(!savedCard)throw new Error('لم نعثر على بطاقة المتابعة لهذا الحساب. أعد فتح الرابط من رسالة العيادة.');
+            if(savedCard.patient_name)text('patientName',savedCard.patient_name);
+            if(savedCard.preview_no)text('previewNo',savedCard.preview_no);
+            if(savedCard.date_display)text('dateDisplay','تاريخ المتابعة: '+savedCard.date_display);
+            return result;
+          });
+        }
+        return result;
+      });
+    }).then(function(result){
+      if(!profile)return;
+      var serviceById=renderServices(result.services,result.services_loaded===true);
+      renderSavedCard(savedCard,serviceById);
+      modelUrl=validateModelUrl(result.model_url,profile.clinic_type);
+      showModel();
+      gate.hidden=true;app.hidden=false;
+    }).catch(function(error){gateError(error&&error.message||'تعذر التحقق من Telegram أو تحميل البطاقة. أعد فتحها من بوت العيادة.');});
+  }
+  start();
+})();
+</script>
+</body>
+</html>
