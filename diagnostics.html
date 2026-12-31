@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b625b">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>فحص معاينة 3D — العيادة</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{color-scheme:light;--ink:#123b36;--muted:#65817a;--line:#dbeae5;--bg:#eff7f4;--teal:#08786d;--ok:#14744c;--warn:#94610a;--bad:#a83c34}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif}
+.shell{width:min(100%,620px);min-height:100vh;margin:auto;padding:14px}
+header{background:linear-gradient(145deg,#0a7167,#094b47);color:#fff;padding:17px;border-radius:18px}
+h1{font-size:19px;margin:0 0 5px}header p{margin:0;color:#d1eee8;font-size:12px;line-height:1.8}
+.privacy,.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px;margin-top:11px}
+.privacy{font-size:11px;line-height:1.8;color:#335e56;background:#f8fcfa}
+.row{display:flex;gap:8px;margin-top:11px}.row button{flex:1}
+button{border:0;border-radius:11px;padding:12px;font-family:inherit;font-size:13px;font-weight:900;cursor:pointer;background:var(--teal);color:#fff}
+button.secondary{background:#e9f5f1;color:#14564e;border:1px solid var(--line)}
+button:disabled{opacity:.6;cursor:wait}
+#overall{font-size:13px;font-weight:900;line-height:1.8}
+#checks{list-style:none;margin:8px 0 0;padding:0}
+#checks li{border-top:1px solid #edf2ef;padding:9px 0;font-size:12px;line-height:1.8;overflow-wrap:anywhere}
+.badge{display:inline-block;min-width:48px;text-align:center;border-radius:20px;padding:2px 8px;margin-left:6px;font-size:10px;font-weight:900}
+.pass{background:#e3f6eb;color:var(--ok)}.warn{background:#fff5dc;color:var(--warn)}.fail{background:#ffebe9;color:var(--bad)}.running{background:#e8f1ff;color:#315c94}
+.detail{display:block;color:var(--muted);font-size:11px;margin:3px 54px 0 0;white-space:pre-wrap}
+#stage{height:300px;background:#102522;border:1px solid #cfe3dc;border-radius:14px;margin-top:10px;overflow:hidden;position:relative}
+#stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#102522}
+#empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#d9f2e9;padding:20px;font-size:12px;line-height:1.8}
+.small{font-size:10px;color:var(--muted);line-height:1.7;margin-top:8px;overflow-wrap:anywhere}
+footer{text-align:center;font-size:10px;color:var(--muted);padding:14px 5px}
+</style>
+</head>
+<body>
+<main class="shell">
+<header><h1>🧪 فحص سبب تعليق معاينة 3D</h1><p>يفحص اتصال Telegram، استجابة الخادم، وجود صفحة النموذج، وWebGL والرسم الفعلي. هذا الفحص لا يشخّص حالة صحية.</p></header>
+<div class="privacy">🔒 لا نعرض ولا نحفظ بيانات Telegram الخام أو إجابات المريض. أرسل خلاصة الفحص للطبيب/الدعم فقط، ولا تضع رمز البوت أو مفاتيح API هنا.</div>
+<div class="row"><button id="run">ابدأ الفحص</button><button id="copy" class="secondary" disabled>انسخ النتيجة</button></div>
+<section class="card"><div id="overall">جاهز للفحص.</div><ul id="checks"></ul><div class="small" id="meta"></div></section>
+<section class="card"><b>اختبار المجسم</b><div class="small">يعرض المجسم في إطار مؤقت، ثم يتحقق من ظهور الرسم لا من تحميل الصفحة فقط.</div><div id="stage"><div id="empty">سيظهر هنا اختبار القلب ثلاثي الأبعاد.</div></div></section>
+<footer>صفحة تشخيص تقنية فقط · بيانات اصطناعية · لا تستبدل الطبيب ولا تكشف معلومات المريض</footer>
+</main>
+<script>
+(function(){
+  'use strict';
+  var API_BASE='https://ebuumyqofptnjjaujlyd.supabase.co/functions/v1/telegram-bot';
+  var ALLOWED=['dental','heart','brain','lung','liver','kidney','intestine','pancreas','eye','skin'];
+  var params=new URLSearchParams(location.search);
+  var requestedModel=String(params.get('model')||'heart').toLowerCase();
+  if(requestedModel==='dental'){
+    var dentalTarget=new URL('./card-test.html',location.href);
+    ['clinic_id','preview_no'].forEach(function(key){var value=params.get(key);if(value)dentalTarget.searchParams.set(key,value);});
+    dentalTarget.searchParams.set('type','dental');
+    location.replace(dentalTarget.toString());
+    return;
+  }
+  var model=ALLOWED.indexOf(requestedModel)>=0?requestedModel:'heart';
+  var clinicId=String(params.get('clinic_id')||'');
+  var q=String(params.get('q')||'0');
+  var part=String(params.get('part')||'');
+  var tg=window.Telegram&&window.Telegram.WebApp?window.Telegram.WebApp:null;
+  var initData=tg&&typeof tg.initData==='string'?tg.initData:'';
+  var results=[];
+  var activeFrame=null;
+  var runButton=document.getElementById('run');
+  var copyButton=document.getElementById('copy');
+  var list=document.getElementById('checks');
+  var overall=document.getElementById('overall');
+  var empty=document.getElementById('empty');
+  var meta=document.getElementById('meta');
+  function addResult(status,title,detail){
+    var li=document.createElement('li');
+    var badge=document.createElement('span');badge.className='badge '+status;
+    badge.textContent=status==='pass'?'نجح':status==='warn'?'تنبيه':status==='fail'?'فشل':'يفحص';
+    var text=document.createElement('span');text.textContent=' '+title;
+    li.appendChild(badge);li.appendChild(text);
+    if(detail){var d=document.createElement('span');d.className='detail';d.textContent=String(detail);li.appendChild(d);}
+    list.appendChild(li);
+    results.push((status==='pass'?'[نجح] ':status==='warn'?'[تنبيه] ':status==='fail'?'[فشل] ':'[يفحص] ')+title+(detail?' — '+String(detail):''));
+    return li;
+  }
+  function setStatus(item,status,title,detail){
+    if(item){var b=item.querySelector('.badge');if(b){b.className='badge '+status;b.textContent=status==='pass'?'نجح':status==='warn'?'تنبيه':status==='fail'?'فشل':'يفحص';}}
+    if(item){var spans=item.querySelectorAll('span');if(spans[1])spans[1].textContent=' '+title;if(spans[2])spans[2].textContent=detail||'';else if(detail){var d=document.createElement('span');d.className='detail';d.textContent=detail;item.appendChild(d);}}
+    if(results.length){results[results.length-1]=(status==='pass'?'[نجح] ':status==='warn'?'[تنبيه] ':status==='fail'?'[فشل] ':'[يفحص] ')+title+(detail?' — '+detail:'');}
+  }
+  function apiUrl(action){var u=new URL(API_BASE);u.search='';u.hash='';u.searchParams.set('action',action);return u.toString();}
+  function pageBase(){return new URL('./',location.href);}
+  function hasVisiblePixels(frame){
+    try{
+      var doc=frame.contentDocument,canvas=doc&&doc.querySelector('canvas');
+      if(!canvas||!canvas.width||!canvas.height)return false;
+      var gl=canvas.getContext('webgl2')||canvas.getContext('webgl')||canvas.getContext('experimental-webgl');
+      if(!gl||gl.isContextLost())return false;
+      var w=Math.min(28,canvas.width),h=Math.min(28,canvas.height),pixels=new Uint8Array(w*h*4);
+      gl.readPixels(Math.floor((canvas.width-w)/2),Math.floor((canvas.height-h)/2),w,h,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
+      var visible=0;
+      for(var i=0;i<pixels.length;i+=4){if(pixels[i+3]>64&&Math.max(pixels[i],pixels[i+1],pixels[i+2])>55&&++visible>=4)return true;}
+      return false;
+    }catch(_){return false;}
+  }
+  function inspectModel(url){
+    return new Promise(function(resolve){
+      var target;
+      try{
+        target=new URL(url,location.href);
+        if(target.origin!==location.origin){
+          addResult('fail','رابط النموذج من نطاق مختلف؛ لا يمكن فحص الرسم داخلياً',target.origin);
+          resolve(false);return;
+        }
+      }catch(e){addResult('fail','رابط النموذج غير صالح',String(e));resolve(false);return;}
+      var base=pageBase();
+      if(target.pathname.indexOf(base.pathname)!==0){addResult('fail','مسار النموذج خارج مجلد الموقع المتوقع',target.pathname);resolve(false);return;}
+      var file=target.pathname.slice(base.pathname.length);
+      if(!/^p3d-(dental|heart|brain|lung|liver|kidney|intestine|pancreas|eye|skin)\.html$/.test(file)){
+        addResult('fail','اسم صفحة النموذج غير مسموح أو غير معروف',file);resolve(false);return;
+      }
+      var fetchItem=addResult('running','فحص صفحة النموذج المنشورة',file);
+      fetch(target.toString(),{method:'GET',cache:'no-store',credentials:'omit'}).then(function(response){
+        if(!response.ok)throw new Error('HTTP '+response.status);
+        var type=response.headers.get('content-type')||'';
+        if(type.indexOf('text/html')<0)throw new Error('نوع الاستجابة ليس HTML: '+type);
+        setStatus(fetchItem,'pass','صفحة النموذج موجودة وتُرجع HTML','HTTP '+response.status+' · '+file);
+        loadFrame(target.toString()).then(resolve);
+      }).catch(function(error){
+        setStatus(fetchItem,'fail','تعذر تنزيل صفحة النموذج',String(error&&error.message||error)+' — تحقق من رفع p3d-'+model+'.html إلى جذر GitHub Pages.');
+        resolve(false);
+      });
+    });
+  }
+  function loadFrame(url){
+    return new Promise(function(resolve){
+      var stage=document.getElementById('stage');
+      if(activeFrame){try{activeFrame.src='about:blank';activeFrame.remove();}catch(_){}}
+      empty.style.display='none';
+      var frame=document.createElement('iframe');activeFrame=frame;
+      frame.title='اختبار WebGL تشريحي';frame.loading='eager';frame.referrerPolicy='no-referrer';frame.allow='fullscreen';
+      stage.appendChild(frame);
+      var done=false,started=Date.now(),renderedAt=null,reportedCanvas=false,reportedWebgl=false;
+      var timer=setInterval(function(){
+        if(done)return;
+        try{
+          var doc=frame.contentDocument;
+          if(!doc){if(Date.now()-started>8000)throw new Error('لم يمكن قراءة مستند صفحة النموذج');return;}
+          var err=doc.getElementById('err');
+          var errVisible=err&&frame.contentWindow.getComputedStyle(err).display!=='none';
+          if(errVisible&&String(err.textContent||'').trim()){
+            var errorText=String(err.textContent||'').trim().slice(0,220);
+            addResult('fail','صفحة النموذج نفسها تعرض خطأ',errorText);
+            finish(false);return;
+          }
+          var canvas=doc.querySelector('canvas');
+          if(!canvas){if(Date.now()-started>8000){addResult('fail','لم تُنشأ لوحة Canvas داخل صفحة 3D','تحقق من تحميل سكربت Three.js أو وجود خطأ JavaScript.');finish(false);}return;}
+          if(!reportedCanvas){reportedCanvas=true;addResult('pass','Canvas موجود',canvas.width+'×'+canvas.height);}
+          var gl=canvas.getContext('webgl2')||canvas.getContext('webgl')||canvas.getContext('experimental-webgl');
+          if(!gl){addResult('fail','WebGL غير متاح في هذا المتصفح/Telegram WebView','حدّث Telegram وفعّل تسريع الرسوميات أو جرّب جهازاً آخر.');finish(false);return;}
+          if(!reportedWebgl){reportedWebgl=true;addResult('pass','WebGL context يعمل',gl.getParameter(gl.VERSION)||'WebGL');}
+          var loading=doc.getElementById('load')&&frame.contentWindow.getComputedStyle(doc.getElementById('load')).display!=='none';
+          var ready=!!(frame.contentWindow.__org&&frame.contentWindow.__org.ready&&frame.contentWindow.__org.ready());
+          if(!loading){if(renderedAt===null)renderedAt=Date.now();}
+          if(ready&&hasVisiblePixels(frame)){addResult('pass','المجسم رُسم فعلياً؛ لا توجد حالة تعليق في هذا الجهاز','WebGL pixels detected');finish(true);return;}
+          if(!loading&&renderedAt!==null&&Date.now()-renderedAt>6000){
+            addResult('fail','انتهى التحميل لكن لا توجد بكسلات واضحة للمجسم','Canvas وWebGL موجودان؛ المشكلة في المشهد أو التركيز أو سياق الرسم.');finish(false);return;
+          }
+          if(Date.now()-started>30000){
+            addResult('fail','انتهت مهلة تحميل/رسم المجسم بعد 30 ثانية',loading?'ما يزال مؤشر التحميل ظاهراً؛ افحص الشبكة والملفات التابعة.':'المشهد لم يصل إلى حالة ready.');finish(false);return;
+          }
+        }catch(error){addResult('fail','تعذر فحص إطار المجسم',String(error&&error.message||error));finish(false);}
+      },400);
+      function finish(ok){if(done)return;done=true;clearInterval(timer);resolve(ok);}
+      frame.onerror=function(){addResult('fail','فشل تحميل إطار صفحة 3D','تحقق من رابط HTTPS وإتاحة الصفحة على الاستضافة.');finish(false);};
+      frame.src=url;
+    });
+  }
+  function finishSummary(){
+    var failures=list.querySelectorAll('.badge.fail').length;
+    var warnings=list.querySelectorAll('.badge.warn').length;
+    overall.textContent=failures?'ظهر '+failures+' سبب/أسباب فشل؛ التفاصيل وخطوات الإصلاح أدناه.':warnings?'الملفات وWebGL فُحصت؛ بقي شرط يحتاج فتح الصفحة من Telegram.':'نجح الفحص التقني للمجسم على هذا الجهاز.';
+    overall.style.color=failures?'#a83c34':warnings?'#94610a':'#14744c';
+    meta.textContent='النوع: '+model+' · المصدر: '+location.origin+' · وقت الفحص: '+new Date().toLocaleString('ar-YE',{timeZone:'Asia/Aden'});
+    copyButton.disabled=false;runButton.disabled=false;runButton.textContent='أعد الفحص';
+  }
+  function run(){
+    runButton.disabled=true;runButton.textContent='جارٍ الفحص…';copyButton.disabled=true;
+    list.innerHTML='';results=[];overall.textContent='الفحص جارٍ…';overall.style.color='';meta.textContent='';
+    if(activeFrame){try{activeFrame.remove();}catch(_){}}activeFrame=null;empty.style.display='grid';
+    if(requestedModel!==model)addResult('warn','قيمة model غير معروفة؛ سيُختبر القلب بدلاً منها',requestedModel);
+    if(tg&&initData){
+      addResult('pass','Telegram WebApp حاضر وبيانات الإطلاق موجودة','القيمة مخفية ولا تُحفظ.');
+      try{tg.ready();tg.expand();}catch(_){}
+    }else addResult('warn','لم تُكتشف بيانات إطلاق Telegram','سيُفحص WebGL والملف العام فقط. افتح رابط الفحص من زر البوت لفحص التفويض والخادم.');
+
+    var modelUrl='';
+    var base=pageBase();
+    if(tg&&initData&&clinicId){
+      addResult('running','التحقق من Mini App API وربط العيادة','إرسال initData إلى خادم العيادة عبر HTTPS؛ لا يظهر في التقرير.');
+      var apiItem=list.lastElementChild;
+      fetch(apiUrl('miniapp_bootstrap'),{
+        method:'POST',headers:{'Content-Type':'application/json','x-telegram-init-data':initData},
+        body:JSON.stringify({clinic_id:clinicId,clinic_type:model,q:q,part:part}),cache:'no-store',credentials:'omit'
+      }).then(function(response){
+        return response.json().catch(function(){return {};}).then(function(json){
+          if(!response.ok||!json.ok){
+            var reason=String(json.error||'استجابة API غير صالحة');
+            setStatus(apiItem,'fail','تعذر التحقق من الخادم (HTTP '+response.status+')',reason+' — تحقق من initData وربط Telegram بالعيادة وOrigin وإصدار Edge Function.');
+            return inspectModel(new URL('p3d-'+model+'.html',base).toString()).then(finishSummary);
+          }
+          if(!json.model_url){setStatus(apiItem,'fail','الخادم وثّق الهوية لكنه لم يُرجع model_url','تأكد من clinic type وPAGES_BASE_URL ورفع صفحة p3d-'+model+'.html.');return inspectModel(new URL('p3d-'+model+'.html',base).toString()).then(finishSummary);}
+          setStatus(apiItem,'pass','Mini App API نجح وربط العيادة صحيح','نوع العيادة: '+String(json.clinic_type_ar||json.clinic_type||model));
+          modelUrl=String(json.model_url);
+          return inspectModel(modelUrl).then(finishSummary);
+        });
+      }).catch(function(error){
+        setStatus(apiItem,'fail','تعذر الاتصال بخادم Mini App API',String(error&&error.message||error)+' — افحص CORS والاتصال وSUPABASE_URL ونشر Edge Function.');
+        return inspectModel(new URL('p3d-'+model+'.html',base).toString()).then(finishSummary);
+      });
+    }else{
+      if(!clinicId)addResult('warn','لم يُمرر clinic_id','يمكن اختبار WebGL والملف؛ لا يمكن التحقق من ربط العيادة حتى فتح رابط الفحص المرسل للطبيب.');
+      modelUrl=new URL('p3d-'+model+'.html?q='+encodeURIComponent(q)+'&part='+encodeURIComponent(part),base).toString();
+      inspectModel(modelUrl).then(finishSummary);
+    }
+  }
+  runButton.addEventListener('click',run);
+  copyButton.addEventListener('click',function(){
+    var text=['ملخص فحص 3D — لا يتضمن initData أو إجابات المريض',meta.textContent,'',results.join('\n')].join('\n');
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(function(){copyButton.textContent='نُسخت النتيجة';}).catch(function(){window.prompt('انسخ الملخص دون إضافة بيانات مريض:',text);});
+    else window.prompt('انسخ الملخص دون إضافة بيانات مريض:',text);
+  });
+  run();
+})();
+</script>
+</body>
+</html>

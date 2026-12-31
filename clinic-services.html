@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f6b63">
+  <title>إدارة خدمات العيادة</title>
+  <style>
+    :root{color-scheme:light;--ink:#123b38;--muted:#597671;--teal:#0f6b63;--teal2:#0a544e;--line:#d9e8e4;--paper:#fff;--wash:#eff7f5;--danger:#a13d42;--gold:#a16b15}
+    *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#e7f2f0 0,#f6f9f8 46%,#f1f7f5 100%);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
+    button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}
+    .wrap{width:min(1040px,100%);margin:auto;padding:18px 14px 48px}
+    .hero{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:22px;border:1px solid #d3e7e1;border-radius:24px;background:linear-gradient(130deg,#fff,#f5fbf9);box-shadow:0 12px 32px #0e65520c}
+    .brand{display:flex;gap:13px;align-items:center}.brand-mark{width:52px;height:52px;display:grid;place-items:center;border-radius:17px;background:#e2f3ef;font-size:25px}.hero h1{font-size:22px;line-height:1.35;margin:0 0 4px}.hero p{margin:0;color:var(--muted);font-size:13px}.secure{white-space:nowrap;border-radius:999px;background:#e6f6ef;color:#166044;padding:6px 11px;font-size:11px;font-weight:800}
+    .panel{margin-top:16px;padding:20px;border:1px solid var(--line);border-radius:22px;background:var(--paper);box-shadow:0 8px 24px #173a3310}.panel h2{margin:0 0 8px;font-size:18px}.lead{margin:0 0 16px;color:var(--muted);font-size:13px;line-height:1.8}
+    .login-grid,.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:5px;font-size:13px;font-weight:800}.field input,.field select{width:100%;min-height:45px;border:1px solid #cbded9;border-radius:12px;background:#fff;padding:10px 12px;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:var(--teal);box-shadow:0 0 0 3px #0f6b631c}.full{grid-column:1/-1}
+    .btn{min-height:42px;border:0;border-radius:12px;padding:9px 15px;font-weight:900}.primary{background:var(--teal);color:#fff}.primary:hover{background:var(--teal2)}.secondary{border:1px solid #bfd7d1;background:#f7fbfa;color:var(--ink)}.danger{border:1px solid #f1ced0;background:#fff6f6;color:var(--danger)}.btn:disabled{opacity:.6;cursor:wait}
+    .actions{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:14px}.msg{min-height:24px;margin-top:10px;font-size:12px;color:var(--muted)}.msg.err{color:var(--danger);font-weight:800}.msg.ok{color:#176847;font-weight:800}.hidden{display:none!important}
+    .toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}.clinic-name{color:var(--teal);font-size:12px;font-weight:900}.service-list{display:grid;gap:10px;margin-top:14px}.service{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:16px;background:#fcfefd;padding:12px}.icon{width:58px;height:58px;display:grid;place-items:center;overflow:hidden;border:1px solid #d7e7e2;border-radius:16px;background:#eaf5f2;color:var(--teal);font-size:24px}.icon img{width:100%;height:100%;object-fit:cover}.service-name{font-weight:900;overflow-wrap:anywhere}.service-meta{margin-top:3px;color:var(--muted);font-size:11px}.badge{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 9px;font-size:10px;font-weight:900;background:#e7f5ee;color:#1c654a}.badge.off{background:#f3f0ea;color:#756348}.row-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:7px}
+    .empty{padding:17px;border:1px dashed #c4dad4;border-radius:15px;background:#f8fcfb;color:var(--muted);text-align:center;font-size:12px}
+    .icon-picker{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.icon-picker .icon{width:72px;height:72px}.hint{margin:6px 0 0;color:var(--muted);font-size:11px;line-height:1.8}.privacy{margin-top:14px;padding:12px 14px;border-radius:14px;background:#f1f8f6;color:#355b56;font-size:11px;line-height:1.9}.foot{padding:18px 4px;color:#607772;font-size:10px;text-align:center}
+    @media(max-width:680px){.wrap{padding:12px 10px 35px}.hero{padding:17px;border-radius:20px}.hero h1{font-size:19px}.secure{font-size:10px}.panel{padding:15px;border-radius:18px}.login-grid,.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.service{grid-template-columns:48px minmax(0,1fr);align-items:start}.service .icon{width:48px;height:48px;border-radius:13px}.row-actions{grid-column:1/-1;justify-content:flex-start}.btn{min-height:40px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <div class="brand"><div class="brand-mark" aria-hidden="true">🏥</div><div><h1>إدارة خدمات العيادة</h1><p>أضف الخدمات وعدّل أيقوناتها من حساب العيادة فقط.</p></div></div>
+      <span class="secure">🔒 للعيادة فقط</span>
+    </header>
+
+    <section class="panel" id="loginPanel" aria-labelledby="loginTitle">
+      <h2 id="loginTitle">دخول مالك العيادة</h2>
+      <p class="lead">تُستخدم بيانات الدخول للتحقق عبر خدمة العيادة. لا تُحفظ كلمة المرور في هذا المتصفح.</p>
+      <form id="loginForm" class="login-grid" autocomplete="on">
+        <label class="field">البريد الإلكتروني<input id="email" type="email" autocomplete="username" required></label>
+        <label class="field">كلمة المرور<input id="password" type="password" autocomplete="current-password" required></label>
+        <div class="full actions"><button class="btn primary" id="loginButton" type="submit">دخول وإدارة الخدمات</button><a class="btn secondary" href="./doctor.html" style="text-decoration:none">العودة إلى لوحة الطبيب</a></div>
+      </form>
+      <div class="msg" id="loginMessage" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="panel hidden" id="managerPanel" aria-labelledby="managerTitle">
+      <div class="toolbar"><div><h2 id="managerTitle">خدمات العيادة</h2><div class="clinic-name" id="clinicName"></div></div><div class="actions" style="margin:0"><button class="btn secondary" id="reloadButton" type="button">تحديث القائمة</button><button class="btn secondary" id="logoutButton" type="button">خروج</button></div></div>
+      <p class="lead">الخدمات النشطة تظهر للمريض. أوقف الخدمة لإخفائها عن المعاينة مع إبقاء سجلها في العيادة. صور الأيقونات تُحفظ في مخزن خاص ولا يرفعها المريض.</p>
+      <div class="service-list" id="serviceList"><div class="empty">جارٍ التحميل…</div></div>
+      <div class="privacy">لظهور خدمة الأسنان داخل مخطط FDI، اختر تأثيراً سنياً مناسباً. هذا الربط يغيّر العرض فقط ولا يقدّم تشخيصاً أو توصية علاجية. اتركه بلا ربط للخدمات العامة أو غير السنية.</div>
+    </section>
+
+    <section class="panel hidden" id="formPanel" aria-labelledby="formTitle">
+      <h2 id="formTitle">إضافة خدمة</h2>
+      <p class="lead">اختر تأثيراً مطابقاً فقط لخدمات الأسنان. يمكن استخدام أيقونة PNG أو JPEG أو WebP؛ ستُحوّل محلياً إلى PNG صغير قبل الرفع.</p>
+      <form id="serviceForm" class="form-grid">
+        <label class="field full">اسم الخدمة<input id="serviceName" type="text" minlength="2" maxlength="80" required autocomplete="off"></label>
+        <label class="field">ربط الخدمة بمخطط الأسنان (FDI)
+          <select id="previewEffect">
+            <option value="">لا ربط سني — خدمة عامة/غير سنية</option>
+            <option value="endo">علاج جذور</option><option value="implant">زراعة</option><option value="filling">حشوة</option><option value="caries">علاج تسوس</option>
+            <option value="braces">تقويم</option><option value="aligner">تقويم شفاف</option><option value="veneer">فينير</option><option value="crown">تاج/تلبيس</option>
+            <option value="zirconia">زيركون</option><option value="bridge">جسر/تركيبات</option><option value="graft">تطعيم عظم</option><option value="gum">لثة</option>
+            <option value="clean">تنظيف</option><option value="whiten">تبييض</option><option value="hollywood-smile">ابتسامة تجميلية</option>
+          </select>
+        </label>
+        <div class="field">أيقونة مخصصة للخدمة
+          <div class="icon-picker"><span class="icon" id="iconPreview" aria-hidden="true">✚</span><input id="iconFile" type="file" accept="image/png,image/jpeg,image/webp"></div>
+          <p class="hint">حدّ أقصى 6 ميغابايت للملف الأصلي؛ تُقصّ الصورة داخل مربع 128×128 وتُحفظ بصيغة PNG.</p>
+        </div>
+        <div class="full actions"><button class="btn primary" id="saveButton" type="submit">حفظ الخدمة</button><button class="btn secondary hidden" id="removeIconButton" type="button">إزالة الأيقونة الحالية</button><button class="btn secondary" id="cancelEditButton" type="button">إلغاء</button></div>
+      </form>
+      <div class="msg" id="formMessage" role="status" aria-live="polite"></div>
+    </section>
+    <footer class="foot">إدارة قائمة الخدمة والأيقونات محصورة بمالك العيادة الموثّق. بطاقة المريض لا تعرض أدوات الإضافة أو التحرير.</footer>
+  </main>
+
+  <script>
+  (function(){
+    'use strict';
+    var BOT='https://ebuumyqofptnjjaujlyd.supabase.co/functions/v1/telegram-bot';
+    var CATALOG='https://ebuumyqofptnjjaujlyd.supabase.co/functions/v1/clinic-service-catalog';
+    var EFFECTS={endo:'علاج جذور',implant:'زراعة',filling:'حشوة',caries:'علاج تسوس',braces:'تقويم',aligner:'تقويم شفاف',veneer:'فينير',crown:'تاج/تلبيس',zirconia:'زيركون',bridge:'جسر/تركيبات',graft:'تطعيم عظم',gum:'لثة',clean:'تنظيف',whiten:'تبييض','hollywood-smile':'ابتسامة تجميلية'};
+    var state={token:'',clinic:null,services:[],editing:null,newIconData:''};
+    function el(id){return document.getElementById(id)}
+    function say(id,text,type){var node=el(id);node.textContent=text||'';node.className='msg'+(type?' '+type:'')}
+    function setHidden(id,hidden){el(id).classList.toggle('hidden',!!hidden)}
+    function api(url,action,body,token){
+      var separator=url.indexOf('?')>=0?'&':'?';
+      return fetch(url+separator+'action='+encodeURIComponent(action),{method:'POST',headers:Object.assign({'Content-Type':'application/json'},token?{Authorization:'Bearer '+token}:{}),body:JSON.stringify(Object.assign({action:action},body||{})),cache:'no-store',credentials:'omit'})
+        .then(function(r){return r.json().catch(function(){return{};}).then(function(data){if(!r.ok||data.ok!==true)throw new Error(data.error||'تعذر تنفيذ الطلب.');return data;});});
+    }
+    function showManager(clinic){state.clinic=clinic||state.clinic;el('clinicName').textContent=state.clinic&&state.clinic.name?'العيادة: '+state.clinic.name:'جلسة عيادة موثّقة';setHidden('loginPanel',true);setHidden('managerPanel',false);loadServices();}
+    function login(email,password){say('loginMessage','جارٍ التحقق من الحساب…');el('loginButton').disabled=true;return api(BOT,'doctor_login',{email:email,password:password},'').then(function(data){if(!data.token)throw new Error('لم تُرجع خدمة الدخول جلسة صالحة.');state.token=data.token;try{sessionStorage.setItem('doc_token',state.token)}catch(_){};el('password').value='';showManager(data.clinic||null);say('loginMessage','تم التحقق من حساب العيادة.','ok');}).catch(function(error){say('loginMessage',error.message||'تعذر تسجيل الدخول.','err');}).finally(function(){el('loginButton').disabled=false;});}
+    function loadServices(){
+      el('serviceList').replaceChildren();var loading=document.createElement('div');loading.className='empty';loading.textContent='جارٍ تحميل الخدمات…';el('serviceList').appendChild(loading);
+      return api(CATALOG,'admin_list',{},state.token).then(function(data){state.clinic=data.clinic||state.clinic;state.services=Array.isArray(data.services)?data.services:[];el('clinicName').textContent=state.clinic&&state.clinic.name?'العيادة: '+state.clinic.name:'حساب العيادة';renderServices();}).catch(function(error){el('serviceList').replaceChildren();var box=document.createElement('div');box.className='empty';box.textContent=error.message||'تعذر تحميل الخدمات. تحقق من إعداد قاعدة البيانات والخدمة الخلفية.';el('serviceList').appendChild(box);});
+    }
+    function renderServices(){
+      var host=el('serviceList');host.replaceChildren();
+      if(!state.services.length){var empty=document.createElement('div');empty.className='empty';empty.textContent='لا توجد خدمات بعد. أضف أول خدمة من الزر أدناه.';host.appendChild(empty);}
+      state.services.forEach(function(service){
+        var row=document.createElement('article');row.className='service';
+        var icon=document.createElement('span');icon.className='icon';icon.setAttribute('aria-hidden','true');
+        if(typeof service.icon_data==='string'&&/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(service.icon_data)){var image=document.createElement('img');image.alt='';image.src=service.icon_data;icon.appendChild(image);}else icon.textContent='✚';
+        var info=document.createElement('div');var name=document.createElement('div');name.className='service-name';name.textContent=String(service.name||'خدمة');info.appendChild(name);
+        var meta=document.createElement('div');meta.className='service-meta';meta.textContent=service.preview_effect?(EFFECTS[service.preview_effect]||'ربط سني'): 'غير مرتبطة بتأثير سني';info.appendChild(meta);
+        var badge=document.createElement('span');badge.className='badge'+(service.is_active?'':' off');badge.textContent=service.is_active?'نشطة':'موقوفة';info.appendChild(badge);
+        var actions=document.createElement('div');actions.className='row-actions';
+        var edit=document.createElement('button');edit.type='button';edit.className='btn secondary';edit.textContent='تعديل';edit.addEventListener('click',function(){beginEdit(service)});actions.appendChild(edit);
+        var toggle=document.createElement('button');toggle.type='button';toggle.className='btn '+(service.is_active?'danger':'secondary');toggle.textContent=service.is_active?'إيقاف':'تفعيل';toggle.addEventListener('click',function(){toggleService(service)});actions.appendChild(toggle);
+        row.appendChild(icon);row.appendChild(info);row.appendChild(actions);host.appendChild(row);
+      });
+      var add=document.createElement('button');add.type='button';add.className='btn primary';add.textContent='＋ إضافة خدمة للعيادة';add.addEventListener('click',function(){resetForm();setHidden('formPanel',false);el('formPanel').scrollIntoView({behavior:'smooth',block:'start'});el('serviceName').focus();});host.appendChild(add);
+    }
+    function beginEdit(service){state.editing=service;state.newIconData='';el('formTitle').textContent='تعديل الخدمة';el('serviceName').value=service.name||'';el('previewEffect').value=service.preview_effect||'';el('iconFile').value='';setIconPreview(service.icon_data||'');setHidden('removeIconButton',!service.icon_data);setHidden('formPanel',false);say('formMessage','');el('formPanel').scrollIntoView({behavior:'smooth',block:'start'});}
+    function resetForm(){state.editing=null;state.newIconData='';el('serviceForm').reset();el('formTitle').textContent='إضافة خدمة';setIconPreview('');setHidden('removeIconButton',true);say('formMessage','');}
+    function setIconPreview(data){var host=el('iconPreview');host.replaceChildren();if(data){var img=document.createElement('img');img.alt='معاينة الأيقونة';img.src=data;host.appendChild(img);}else host.textContent='✚';}
+    function imageToPng(file){
+      return new Promise(function(resolve,reject){if(!file)return resolve('');if(file.size>6*1024*1024)return reject(new Error('حجم الصورة الأصلية أكبر من 6 ميغابايت.'));if(!/^image\/(png|jpeg|webp)$/.test(file.type))return reject(new Error('استخدم PNG أو JPEG أو WebP.'));
+        var url=URL.createObjectURL(file),img=new Image();img.onload=function(){try{var side=128,canvas=document.createElement('canvas');canvas.width=side;canvas.height=side;var ctx=canvas.getContext('2d');if(!ctx)throw new Error('تعذر تجهيز الصورة.');ctx.clearRect(0,0,side,side);var scale=Math.min(side/img.naturalWidth,side/img.naturalHeight),w=Math.max(1,Math.round(img.naturalWidth*scale)),h=Math.max(1,Math.round(img.naturalHeight*scale));ctx.drawImage(img,Math.round((side-w)/2),Math.round((side-h)/2),w,h);var data=canvas.toDataURL('image/png');if(data.length>240000)throw new Error('الأيقونة الناتجة كبيرة؛ اختر صورة أبسط.');URL.revokeObjectURL(url);resolve(data);}catch(error){URL.revokeObjectURL(url);reject(error);}};img.onerror=function(){URL.revokeObjectURL(url);reject(new Error('تعذر قراءة ملف الصورة.'));};img.src=url;
+      });
+    }
+    function saveService(event){event.preventDefault();if(!state.token)return;var name=el('serviceName').value.trim().replace(/\s+/g,' '),effect=el('previewEffect').value,file=el('iconFile').files&&el('iconFile').files[0];say('formMessage','جارٍ حفظ الخدمة…');el('saveButton').disabled=true;
+      imageToPng(file).then(function(iconData){return api(CATALOG,'save',{id:state.editing&&state.editing.id||undefined,name:name,preview_effect:effect||null,icon_data:iconData||undefined},state.token);}).then(function(){resetForm();setHidden('formPanel',true);say('formMessage','تم حفظ الخدمة.','ok');return loadServices();}).catch(function(error){say('formMessage',error.message||'تعذر حفظ الخدمة.','err');}).finally(function(){el('saveButton').disabled=false;});
+    }
+    function toggleService(service){var active=!service.is_active;if(!window.confirm(active?'تفعيل هذه الخدمة للمعاينة؟':'إيقاف هذه الخدمة عن المرضى؟'))return;api(CATALOG,'set_active',{id:service.id,is_active:active},state.token).then(loadServices).catch(function(error){window.alert(error.message||'تعذر تحديث حالة الخدمة.');});}
+    function removeIcon(){if(!state.editing||!state.editing.icon_data)return;if(!window.confirm('إزالة الأيقونة المخصصة من هذه الخدمة؟'))return;api(CATALOG,'remove_icon',{id:state.editing.id},state.token).then(function(){state.editing.icon_data=null;setIconPreview('');setHidden('removeIconButton',true);say('formMessage','أزيلت الأيقونة.','ok');return loadServices();}).catch(function(error){say('formMessage',error.message||'تعذر إزالة الأيقونة.','err');});}
+
+    el('loginForm').addEventListener('submit',function(event){event.preventDefault();login(el('email').value.trim(),el('password').value);});
+    el('serviceForm').addEventListener('submit',saveService);
+    el('iconFile').addEventListener('change',function(){var file=el('iconFile').files&&el('iconFile').files[0];if(!file){state.newIconData='';return;}imageToPng(file).then(function(data){state.newIconData=data;setIconPreview(data);setHidden('removeIconButton',true);}).catch(function(error){el('iconFile').value='';say('formMessage',error.message||'تعذر تجهيز الصورة.','err');});});
+    el('cancelEditButton').addEventListener('click',function(){resetForm();setHidden('formPanel',true);});
+    el('removeIconButton').addEventListener('click',removeIcon);
+    el('reloadButton').addEventListener('click',loadServices);
+    el('logoutButton').addEventListener('click',function(){try{sessionStorage.removeItem('doc_token')}catch(_){}state.token='';state.clinic=null;state.services=[];setHidden('managerPanel',true);setHidden('formPanel',true);setHidden('loginPanel',false);say('loginMessage','تم تسجيل الخروج.');});
+
+    try{state.token=sessionStorage.getItem('doc_token')||'';}catch(_){}
+    if(state.token){showManager(null);}else{setHidden('formPanel',true);}
+  })();
+  </script>
+</body>
+</html>
