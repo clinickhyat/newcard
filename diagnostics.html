@@ -50,8 +50,9 @@ footer{text-align:center;font-size:10px;color:var(--muted);padding:14px 5px}
   var params=new URLSearchParams(location.search);
   var requestedModel=String(params.get('model')||'heart').toLowerCase();
   if(requestedModel==='dental'){
-    var dentalTarget=new URL('./card-test.html',location.href);
-    ['clinic_id','preview_no'].forEach(function(key){var value=params.get(key);if(value)dentalTarget.searchParams.set(key,value);});
+    var dentalTarget=new URL('./index.html',location.href);
+    ['clinic_id','preview_no'].forEach(function(key){var value=params.get(key);if(value)dentalTarget.searchParams.set(key,value.slice(0,100));});
+    dentalTarget.searchParams.set('card','1');
     dentalTarget.searchParams.set('type','dental');
     location.replace(dentalTarget.toString());
     return;
@@ -125,7 +126,7 @@ footer{text-align:center;font-size:10px;color:var(--muted);padding:14px 5px}
         setStatus(fetchItem,'pass','صفحة النموذج موجودة وتُرجع HTML','HTTP '+response.status+' · '+file);
         loadFrame(target.toString()).then(resolve);
       }).catch(function(error){
-        setStatus(fetchItem,'fail','تعذر تنزيل صفحة النموذج',String(error&&error.message||error)+' — تحقق من رفع p3d-'+model+'.html إلى جذر GitHub Pages.');
+        setStatus(fetchItem,'fail','تعذر تنزيل صفحة النموذج',String(error&&error.message||error)+' — تحقق من رفع p3d-'+model+'.html إلى مجلد الإخراج المنشور في Cloudflare Pages.');
         resolve(false);
       });
     });

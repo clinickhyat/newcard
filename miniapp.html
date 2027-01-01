@@ -63,11 +63,11 @@ body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
     .then(function(profile){
       var verifiedType=String(profile.clinic_type||model||'').trim().toLowerCase();
       var verifiedClinicId=String((profile.clinic&&profile.clinic.id)||clinicId||'').trim();
-      var focusedPart=String(params.get('part')||'').trim();
-      /* The default dental pre-booking launch has no focused 3D part; open the full card flow. */
-      if(verifiedType==='dental'&&!focusedPart){
+      /* No standalone dental 3D page exists; the professional dental card embeds the interactive 3D teeth view. */
+      if(verifiedType==='dental'){
         if(!verifiedClinicId){gate('تعذر تحديد العيادة. أعد فتح معاينة الأسنان من محادثة العيادة.');return;}
-        var dentalCard=new URL('card-test.html',new URL('./',location.href));
+        var dentalCard=new URL('index.html',new URL('./',location.href));
+        dentalCard.searchParams.set('card','1');
         dentalCard.searchParams.set('clinic_id',verifiedClinicId);
         dentalCard.searchParams.set('type','dental');
         location.replace(dentalCard.toString());

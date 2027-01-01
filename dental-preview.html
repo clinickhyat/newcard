@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#0b625b">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>معاينة الأسنان قبل الحجز</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root{color-scheme:light;--ink:#12332f;--muted:#607a74;--line:#d6e7e2;--bg:#f0f7f5;--card:#fff;--teal:#08786d;--teal-dark:#07574f;--mint:#e5f5f0;--gold:#f4c76a;--danger:#a33d34;--shadow:0 16px 48px #0f574c12}
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif}
+    body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+    button,textarea{font:inherit}
+    button{cursor:pointer}
+    .gate{min-height:100dvh;display:grid;place-items:center;padding:22px;text-align:center}
+    .gatebox{width:min(100%,430px);background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px 20px;box-shadow:var(--shadow)}
+    .gatebox .emoji{font-size:42px}.gatebox h1{font-size:19px;margin:8px 0}.gatebox p{font-size:13px;line-height:1.9;color:var(--muted)}
+    .error{color:var(--danger);background:#fff1ef;border:1px solid #f1d3cf;border-radius:12px;padding:11px;margin-top:12px;font-size:12px;line-height:1.8}
+    .shell{width:min(100%,760px);min-height:100dvh;margin:0 auto;padding:12px;display:flex;flex-direction:column;gap:11px}
+    .top{display:flex;align-items:center;gap:11px;color:#fff;background:linear-gradient(135deg,#0b766c,#084d48);border-radius:18px;padding:13px 14px;box-shadow:0 9px 24px #0b625b20}
+    .logo{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:#ffffff21;font-size:23px;flex:none}
+    .top-copy{min-width:0;flex:1}.top h1{font-size:16px;line-height:1.45;margin:0;font-weight:900}.top p{font-size:11px;color:#d4f4eb;margin:3px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .close{width:37px;height:37px;border:1px solid #ffffff4a;border-radius:12px;background:#ffffff17;color:#fff;font-size:22px;line-height:1}
+    .steps{display:flex;gap:6px;overflow:auto;padding:2px 0 3px;scrollbar-width:none}.steps::-webkit-scrollbar{display:none}
+    .step-pill{flex:1;min-width:104px;text-align:center;border:1px solid var(--line);border-radius:999px;padding:7px 9px;background:#ffffff;color:#748c86;font-size:10px;font-weight:800;white-space:nowrap}
+    .step-pill.active{background:var(--teal);border-color:var(--teal);color:#fff}.step-pill.done{background:#dff2ec;border-color:#b8e0d3;color:#126c5e}
+    .disclaimer{border:1px solid #f1dfa6;background:#fff9e6;color:#655220;border-radius:14px;padding:10px 13px;font-size:11px;line-height:1.8}
+    .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;box-shadow:var(--shadow)}
+    .panel h2{font-size:15px;margin:0 0 10px}.subcopy{font-size:11px;line-height:1.8;color:var(--muted);margin:0 0 12px}
+    .field-title{font-size:13px;font-weight:900;margin:14px 0 9px}.field-title:first-child{margin-top:0}
+    .service-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .service{width:100%;display:flex;align-items:center;gap:9px;text-align:right;border:1px solid var(--line);border-radius:14px;background:#fff;padding:10px;min-height:62px;color:var(--ink)}
+    .service.selected{border:2px solid var(--teal);background:#f0fbf7;box-shadow:0 0 0 3px #07867815;padding:9px}
+    .service-icon{width:36px;height:36px;border-radius:11px;background:#e9f5f1;display:grid;place-items:center;flex:none;color:#0c7167;font-size:18px;overflow:hidden}
+    .service-icon img{width:100%;height:100%;object-fit:cover}.service-copy{min-width:0;flex:1}.service-name{font-size:11px;font-weight:900;line-height:1.55}.service-effect{font-size:9px;color:var(--muted);margin-top:2px}.radio{width:17px;height:17px;border:1.5px solid #a9c1ba;border-radius:50%;flex:none;position:relative}.service.selected .radio{border-color:var(--teal)}.service.selected .radio:after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--teal)}
+    .model-wrap{border:1px solid #cfe3dc;border-radius:16px;background:radial-gradient(ellipse at 50% 38%,#284b45,#102522 74%);overflow:hidden;position:relative}
+    #jaw3d{width:100%;height:258px;display:block;touch-action:none;cursor:grab}
+    #jaw3d:active{cursor:grabbing}
+    .model-state{position:absolute;inset:0;display:grid;place-items:center;padding:22px;text-align:center;color:#ddf4eb;font-size:11px;line-height:1.8;pointer-events:none}
+    .model-state[hidden]{display:none}
+    .model-hint{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;background:#0c211e;color:#c7e3d8;font-size:9px;line-height:1.6}
+    .model-hint strong{color:#fff}.legend{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:8px 2px 2px;color:var(--muted);font-size:9px}
+    .legend span{display:flex;align-items:center;gap:5px}.dot{width:10px;height:10px;border-radius:50%;display:inline-block}.dot.ivory{background:#f1e8ce}.dot.pick{background:#0e9787}.dot.implant{background:#ee9b40}
+    .tooth-groups{display:grid;gap:8px;margin-top:10px}.tooth-group{border:1px solid var(--line);border-radius:13px;padding:9px;background:#fcfefd}.tooth-group h3{font-size:10px;margin:0 0 7px;color:#42645c}.tooth-row{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;direction:ltr}
+    .tooth{min-width:0;min-height:31px;padding:4px 0;border:1px solid #d6e6e0;border-radius:8px;background:#fff;color:#365951;font-size:9px;font-weight:800}.tooth.selected{background:#0d8c7d;border-color:#08786d;color:#fff}.tooth.implant{background:#df8a32;border-color:#cf7621;color:#fff}
+    .selection-summary{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-height:26px;margin-top:8px;color:var(--muted);font-size:10px}.tag{border-radius:999px;background:#e5f5f0;color:#0c7167;padding:4px 8px;font-weight:800}
+    .primary,.secondary,.danger-btn{width:100%;border:0;border-radius:13px;padding:12px 14px;font-size:12px;font-weight:900;transition:transform .12s,opacity .12s}.primary{background:linear-gradient(135deg,#0b8679,#08675f);color:#fff;box-shadow:0 8px 18px #0b766c24}.primary:active,.secondary:active,.danger-btn:active{transform:scale(.99)}.primary:disabled{opacity:.45;box-shadow:none;cursor:not-allowed}.secondary{background:#ecf6f2;color:#126d60;border:1px solid #cce6dc}.danger-btn{background:#fff1ef;color:#93423b;border:1px solid #f0d4cf}
+    .action-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+    .question-count{font-size:10px;color:#0b796c;font-weight:900}.question{font-size:15px;line-height:1.9;font-weight:900;background:#f2faf7;border:1px solid #d9eee6;border-radius:14px;padding:13px;margin:10px 0}
+    .options{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.option{border:1px solid #cfe5dc;border-radius:999px;background:#fff;color:#1a5b52;padding:8px 11px;font-size:10px;font-weight:800}.option:hover,.option:focus{border-color:var(--teal);background:#eefaf6}
+    .answer-form{display:flex;flex-direction:column;gap:8px}.answer-form textarea{width:100%;min-height:82px;resize:vertical;border:1px solid #cfe3dc;border-radius:13px;background:#fff;padding:11px;color:var(--ink);font-size:12px;line-height:1.8;outline:none}.answer-form textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px #08786d18}.answer-help{font-size:9px;color:var(--muted)}
+    .urgent-note{border:1px solid #f0c9bf;background:#fff1ed;color:#7e322b;border-radius:12px;padding:10px;font-size:10px;line-height:1.8;margin:9px 0}
+    .card-preview{display:block;width:100%;border:1px solid #d8e5e0;border-radius:14px;background:#fafcfb;box-shadow:0 8px 24px #16372b10}
+    .delivery-note{font-size:10px;line-height:1.8;color:var(--muted);margin:8px 1px 0}
+    .decision-title{text-align:center;font-size:16px;margin:0 0 6px}.decision-copy{text-align:center;font-size:11px;line-height:1.8;color:var(--muted);margin:0 0 14px}
+    .yes{background:#08786d}.no{margin-top:8px}
+    .loading{display:flex;align-items:center;justify-content:center;gap:9px;color:var(--muted);font-size:11px;padding:24px}.spinner{width:17px;height:17px;border:2px solid #d4e7e0;border-top-color:var(--teal);border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+    .toast{position:sticky;top:4px;z-index:4;border-radius:12px;padding:10px 12px;font-size:11px;line-height:1.7;box-shadow:var(--shadow)}.toast.error{background:#fff1ef;border:1px solid #f0c9c2;color:#84362f}.toast.success{background:#e8f7ef;border:1px solid #c6e8d4;color:#205d40}.toast.info{background:#eff6ff;border:1px solid #d7e4fa;color:#31547e}
+    .demo-banner{border:1px solid #d8dff0;background:#f2f5ff;border-radius:12px;padding:9px 11px;color:#405278;font-size:10px;line-height:1.7}
+    .footer-note{text-align:center;color:#78918a;font-size:9px;line-height:1.7;padding:0 10px 4px}
+    [hidden]{display:none!important}
+    @media(max-width:480px){.shell{padding:9px;gap:9px}.panel{padding:12px}.service-list{grid-template-columns:1fr}.step-pill{min-width:98px;font-size:9px}.tooth{min-height:29px;font-size:8px}#jaw3d{height:230px}.action-row{grid-template-columns:1fr}}
+    @media(min-width:650px){.panel{padding:18px}.service-list{grid-template-columns:repeat(3,minmax(0,1fr))}#jaw3d{height:300px}.tooth{min-height:34px;font-size:10px}}
+  </style>
+</head>
+<body>
+  <div class="gate" id="gate">
+    <div class="gatebox">
+      <div class="emoji" aria-hidden="true">🔐</div>
+      <h1>افتح معاينة الأسنان من Telegram</h1>
+      <p>تحتاج هذه الصفحة إلى بيانات إطلاق Mini App الموثقة وربطها بعيادة الأسنان. ارجع إلى محادثة العيادة واضغط «معاينة قبل الحجز».</p>
+      <div class="error" id="gateError" hidden></div>
+    </div>
+  </div>
+
+  <main class="shell" id="app" hidden>
+    <header class="top">
+      <div class="logo" aria-hidden="true">🦷</div>
+      <div class="top-copy"><h1>معاينة الأسنان قبل الحجز</h1><p id="clinicName">جارٍ التحقق من العيادة…</p></div>
+      <button class="close" id="closeApp" type="button" aria-label="إغلاق">×</button>
+    </header>
+    <div class="steps" aria-label="مراحل معاينة الأسنان">
+      <div class="step-pill active" data-step-pill="select">١ · الخدمة والأسنان</div>
+      <div class="step-pill" data-step-pill="consult">٢ · الاستشارة</div>
+      <div class="step-pill" data-step-pill="card">٣ · البطاقة والموعد</div>
+    </div>
+    <div class="disclaimer">⚠️ هذه معاينة أولية لمعلومات المريض وليست تشخيصاً أو خطة علاج. القرار الطبي للطبيب بعد الفحص. لا يُنشأ أي موعد إلا بعد موافقتك واختيار وقت متاح في Telegram.</div>
+    <div id="demoBanner" class="demo-banner" hidden>وضع تجريبي: بيانات اصطناعية فقط. لا يوجد اتصال بقاعدة البيانات أو Telegram، ولن يُحفظ شيء أو يُنشأ موعد.</div>
+    <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+    <div id="loading" class="loading"><span class="spinner" aria-hidden="true"></span><span id="loadingText">جارٍ التحقق وتحميل الخدمات…</span></div>
+
+    <section id="selectStep" class="panel" hidden>
+      <h2>ابدأ بتحديد الخدمة والموضع</h2>
+      <p class="subcopy">اختر خدمة سنية واحدة، ثم حدد الأسنان التي تريد مناقشتها. انقر السن في المجسم أو استخدم أرقام الأسنان أدناه.</p>
+      <div class="field-title">١. الخدمة السنية</div>
+      <div class="service-list" id="serviceList"></div>
+      <div class="field-title">٢. الأسنان المحددة</div>
+      <div class="model-wrap">
+        <canvas id="jaw3d" aria-label="نموذج ثلاثي الأبعاد تفاعلي للأسنان؛ انقر لتحديد الأسنان واسحب لتدوير النموذج"></canvas>
+        <div class="model-state" id="modelState" hidden></div>
+        <div class="model-hint"><span><strong>اسحب</strong> لتدوير المجسم</span><span><strong>انقر</strong> على السن لتحديده</span><span>يمكن استخدام الأرقام أسفل النموذج</span></div>
+      </div>
+      <div class="legend"><span><i class="dot ivory"></i> غير محدد</span><span><i class="dot pick"></i> محدد</span><span><i class="dot implant"></i> مسار زراعة</span></div>
+      <div class="tooth-groups" id="toothGroups"></div>
+      <div class="selection-summary" id="selectionSummary">اختر خدمة وسناً واحداً على الأقل.</div>
+      <button id="startConsult" class="primary" type="button" disabled>ابدأ الاستشارة السنية داخل التطبيق</button>
+    </section>
+
+    <section id="consultStep" class="panel" hidden>
+      <h2>الاستشارة الأولية داخل Mini App</h2>
+      <p class="subcopy">أجب عن الأسئلة هنا فقط. لن نعيد هذه الأسئلة في محادثة Telegram. إجاباتك تُحفظ بشكل خاص للطبيب.</p>
+      <div class="question-count" id="questionCount"></div>
+      <div class="question" id="questionText"></div>
+      <div class="options" id="options"></div>
+      <div class="urgent-note" id="urgentNote" hidden>إذا كان لديك تورم سريع الانتشار، صعوبة في التنفس أو البلع، نزيف شديد، أو تدهور مفاجئ، اطلب رعاية عاجلة ولا تنتظر المعاينة الإلكترونية.</div>
+      <form class="answer-form" id="answerForm">
+        <textarea id="answerText" maxlength="600" placeholder="اكتب إجابتك أو اختر أحد الخيارات أعلاه…" aria-label="إجابتك"></textarea>
+        <div class="answer-help">حتى ٦٠٠ حرف. يمكنك كتابة «لا أعلم» عند الحاجة.</div>
+        <button id="sendAnswer" class="primary" type="submit">إرسال الإجابة ومتابعة السؤال</button>
+      </form>
+      <button id="saveAndClose" class="secondary" type="button" style="margin-top:9px">حفظ التقدم وإغلاق</button>
+    </section>
+
+    <section id="cardStep" class="panel" hidden>
+      <h2>بطاقة المعاينة السنية</h2>
+      <p class="subcopy">تعرض البطاقة الخدمة والأسنان والإجابات التي ذكرتها فقط؛ لا تحتوي على تشخيص أو احتمالات طبية.</p>
+      <img id="cardImage" class="card-preview" alt="بطاقة معاينة الأسنان الأولية">
+      <div id="cardDeliveryNote" class="delivery-note">بعد اعتمادك، تُحفظ البطاقة في المساحة الخاصة وتُرسل إلى محادثتك وإلى العيادة.</div>
+      <button id="deliverCard" class="primary" type="button" style="margin-top:12px">اعتماد البطاقة وإرسالها</button>
+    </section>
+
+    <section id="decisionStep" class="panel" hidden>
+      <img id="decisionCardImage" class="card-preview" alt="بطاقة المعاينة السنية المحفوظة">
+      <h2 class="decision-title" style="margin-top:14px">هل ترغب في حجز موعد لهذه الخدمة؟</h2>
+      <p class="decision-copy">بالضغط على «نعم»، نبدأ مسار الحجز الحالي للخدمة المحددة. ستختار يوماً ووقتاً متاحاً، ولن يُسجَّل الموعد قبل اختيارك للوقت.</p>
+      <button id="yesBooking" class="primary yes" type="button">نعم، أريد حجز موعد</button>
+      <button id="noBooking" class="secondary no" type="button">لا، ليس الآن</button>
+      <div id="deliveryResult" class="delivery-note"></div>
+    </section>
+
+    <section id="bookingStartedStep" class="panel" hidden>
+      <div style="font-size:34px;text-align:center">📅</div>
+      <h2 style="text-align:center">متابعة الحجز في Telegram</h2>
+      <p class="subcopy" style="text-align:center">تم تمرير الخدمة إلى مسار الحجز الحالي. لا يُعتمد أي موعد حتى تختار وقتاً متاحاً وتستكمل التأكيد في المحادثة.</p>
+      <button id="closeAfterBooking" class="primary" type="button">العودة إلى Telegram</button>
+    </section>
+    <div class="footer-note">المجسم توضيحي وغير مخصص للتشخيص. اختيار الأسنان يعبّر عن الموضع الذي يرغب المريض بمناقشته فقط.</div>
+  </main>
+
+  <script>
+  (function(){
+    'use strict';
+    var SUPABASE='https://ebuumyqofptnjjaujlyd.supabase.co';
+    var BOT_API=SUPABASE+'/functions/v1/telegram-bot';
+    var SERVICES_API=SUPABASE+'/functions/v1/clinic-service-catalog';
+    var DELIVERY_API=SUPABASE+'/functions/v1/dental-preview-delivery';
+    var params=new URLSearchParams(location.search);
+    var DEMO=params.get('demo')==='1';
+    var clinicId=params.get('clinic_id')||'';
+    var tg=window.Telegram&&window.Telegram.WebApp?window.Telegram.WebApp:null;
+    var initData=tg&&typeof tg.initData==='string'?tg.initData:'';
+    var ui={
+      stage:'select',clinicName:'العيادة',services:[],service:null,teeth:new Set(),answers:[],
+      question:'',options:[],previewNo:'',imageData:'',delivery:null,submitting:false,redFlag:false
+    };
+    var permanentUpper=['18','17','16','15','14','13','12','11','21','22','23','24','25','26','27','28'];
+    var permanentLower=['48','47','46','45','44','43','42','41','31','32','33','34','35','36','37','38'];
+    var effectLabels={endo:'علاج عصب',implant:'زراعة',filling:'حشوة',caries:'تسوس',braces:'تقويم',aligner:'تقويم شفاف',veneer:'قشور تجميلية',crown:'تلبيسة',zirconia:'زيركون',bridge:'جسر',graft:'ترقيع عظمي',gum:'لثة',clean:'تنظيف',whiten:'تبييض','hollywood-smile':'ابتسامة تجميلية'};
+    var demoQuestions=[
+      {q:'منذ متى بدأ الانزعاج أو المشكلة التي تريد مناقشتها؟',options:['اليوم','منذ أيام','منذ أسابيع','منذ فترة أطول']},
+      {q:'هل يزداد الإحساس عند المضغ أو مع البارد والساخن؟',options:['عند المضغ','مع البارد أو الساخن','في الحالتين','لا ألاحظ ذلك']},
+      {q:'هل يوجد تورم أو نزيف أو ألم شديد حالياً؟',options:['لا','تورم','نزيف','ألم شديد']}
+    ];
+    var demoQuestionIndex=0;
+
+    function byId(id){return document.getElementById(id);}
+    function showGate(message){byId('gate').hidden=false;byId('app').hidden=true;if(message){var e=byId('gateError');e.textContent=message;e.hidden=false;}}
+    function toast(message,kind){var el=byId('toast');el.className='toast '+(kind||'info');el.textContent=message;el.hidden=false;window.clearTimeout(el._timer);el._timer=window.setTimeout(function(){el.hidden=true;},6000);}
+    function setLoading(yes,message){byId('loading').hidden=!yes;if(message)byId('loadingText').textContent=message;}
+    function safeText(value,max){return String(value==null?'':value).replace(/[\u0000-\u001f\u007f]/g,' ').trim().slice(0,max||200);}
+    function isUuid(value){return /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(String(value||''));}
+    function apiUrl(base,action){var u=new URL(base);u.searchParams.set('action',action);return u.toString();}
+    async function postApi(base,action,payload){
+      if(DEMO)throw new Error('وضع العرض التجريبي لا يتصل بالخادم.');
+      var response=await fetch(apiUrl(base,action),{
+        method:'POST',headers:{'Content-Type':'application/json','x-telegram-init-data':initData},
+        body:JSON.stringify(Object.assign({action:action,clinic_id:clinicId,clinic_type:'dental'},payload||{})),
+        cache:'no-store',credentials:'omit'
+      });
+      var data;try{data=await response.json();}catch(_){throw new Error('تعذرت قراءة استجابة الخدمة.');}
+      if(!response.ok||data.ok!==true)throw new Error(data.error||('تعذر تنفيذ الطلب ('+response.status+').'));
+      return data;
+    }
+    function setStage(stage){
+      ui.stage=stage;
+      ['selectStep','consultStep','cardStep','decisionStep','bookingStartedStep'].forEach(function(id){byId(id).hidden=true;});
+      byId('loading').hidden=true;
+      var active=stage==='select'?'select':stage==='consult'?'consult':(['card','decision','booking_started'].indexOf(stage)>=0?'card':'');
+      document.querySelectorAll('[data-step-pill]').forEach(function(el){
+        var value=el.getAttribute('data-step-pill');el.classList.toggle('active',value===active);
+        el.classList.toggle('done',(active==='consult'&&value==='select')||(active==='card'&&(value==='select'||value==='consult')));
+      });
+      if(stage==='select')byId('selectStep').hidden=false;
+      else if(stage==='consult')byId('consultStep').hidden=false;
+      else if(stage==='card')byId('cardStep').hidden=false;
+      else if(stage==='decision')byId('decisionStep').hidden=false;
+      else if(stage==='booking_started')byId('bookingStartedStep').hidden=false;
+      if(stage==='card'||stage==='decision')renderCardImage();
+    }
+    function renderServices(){
+      var host=byId('serviceList');host.textContent='';
+      if(!ui.services.length){var empty=document.createElement('div');empty.className='error';empty.style.gridColumn='1/-1';empty.textContent='لا توجد خدمات أسنان مهيأة للمعاينة في هذه العيادة. يلزم ربط الخدمة بتأثير سنّي معتمد؛ لم نعرض خدمات تخمينية.';host.appendChild(empty);return;}
+      ui.services.forEach(function(service){
+        var button=document.createElement('button');button.type='button';button.className='service'+(ui.service&&ui.service.id===service.id?' selected':'');button.setAttribute('aria-pressed',ui.service&&ui.service.id===service.id?'true':'false');
+        var icon=document.createElement('span');icon.className='service-icon';
+        if(service.icon_data&&/^data:image\/png;base64,/.test(service.icon_data)){var img=document.createElement('img');img.alt='';img.src=service.icon_data;icon.appendChild(img);}else icon.textContent='🦷';
+        var copy=document.createElement('span');copy.className='service-copy';var name=document.createElement('span');name.className='service-name';name.textContent=safeText(service.name,120);
+        var effect=document.createElement('span');effect.className='service-effect';effect.textContent=effectLabels[service.preview_effect]||'خدمة سنية';copy.appendChild(name);copy.appendChild(effect);
+        var radio=document.createElement('span');radio.className='radio';radio.setAttribute('aria-hidden','true');button.appendChild(icon);button.appendChild(copy);button.appendChild(radio);
+        button.addEventListener('click',function(){ui.service=service;renderServices();updateSelection();});host.appendChild(button);
+      });
+    }
+    function renderTeeth(){
+      var host=byId('toothGroups');host.textContent='';
+      [['الفك العلوي',permanentUpper],['الفك السفلي',permanentLower]].forEach(function(group){
+        var box=document.createElement('div');box.className='tooth-group';var title=document.createElement('h3');title.textContent=group[0]+' — نظام الترقيم الدولي';box.appendChild(title);
+        var row=document.createElement('div');row.className='tooth-row';group[1].forEach(function(number){
+          var btn=document.createElement('button');btn.type='button';btn.className='tooth';btn.textContent=number;btn.setAttribute('aria-label','السن '+number);btn.setAttribute('aria-pressed','false');
+          btn.addEventListener('click',function(){toggleTooth(number);});row.appendChild(btn);
+        });box.appendChild(row);host.appendChild(box);
+      });
+      updateToothButtons();
+    }
+    function toggleTooth(number){if(ui.teeth.has(number))ui.teeth.delete(number);else ui.teeth.add(number);updateToothButtons();updateSelection();renderJaw();}
+    function updateToothButtons(){document.querySelectorAll('.tooth').forEach(function(btn){var n=btn.textContent;var chosen=ui.teeth.has(n);var implant=chosen&&ui.service&&ui.service.preview_effect==='implant';btn.classList.toggle('selected',chosen&&!implant);btn.classList.toggle('implant',implant);btn.setAttribute('aria-pressed',chosen?'true':'false');});}
+    function updateSelection(){
+      updateToothButtons();
+      var summary=byId('selectionSummary');summary.textContent='';
+      if(ui.service){var svc=document.createElement('span');svc.className='tag';svc.textContent=ui.service.name;summary.appendChild(svc);}
+      Array.from(ui.teeth).sort().forEach(function(n){var tag=document.createElement('span');tag.className='tag';tag.textContent=n;summary.appendChild(tag);});
+      if(!ui.service||!ui.teeth.size){var hint=document.createElement('span');hint.textContent='اختر خدمة وسناً واحداً على الأقل.';summary.appendChild(hint);}
+      byId('startConsult').disabled=!(ui.service&&ui.teeth.size>0);
+    }
+
+    // Compact native WebGL renderer: a shaded, rotatable dental arch with individually selectable teeth.
+    var jaw={gl:null,program:null,toothBuffer:null,toothIndexBuffer:null,toothIndexCount:0,gumBuffers:[],teeth:[],projection:null,view:null,global:null,down:null,dragged:false,ready:false};
+    function identity(){return new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]);}
+    function multiply(a,b){var o=new Float32Array(16);for(var c=0;c<4;c++){for(var r=0;r<4;r++){o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];}}return o;}
+    function translate(x,y,z){var m=identity();m[12]=x;m[13]=y;m[14]=z;return m;}
+    function scale(x,y,z){var m=identity();m[0]=x;m[5]=y;m[10]=z;return m;}
+    function rotateX(a){var c=Math.cos(a),s=Math.sin(a),m=identity();m[5]=c;m[6]=s;m[9]=-s;m[10]=c;return m;}
+    function rotateY(a){var c=Math.cos(a),s=Math.sin(a),m=identity();m[0]=c;m[2]=-s;m[8]=s;m[10]=c;return m;}
+    function perspective(fovy,aspect,near,far){var f=1/Math.tan(fovy/2),nf=1/(near-far),m=new Float32Array(16);m[0]=f/aspect;m[5]=f;m[10]=(far+near)*nf;m[11]=-1;m[14]=(2*far*near)*nf;return m;}
+    function normalize(v){var l=Math.hypot(v[0],v[1],v[2])||1;return [v[0]/l,v[1]/l,v[2]/l];}
+    function cross(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];}
+    function dot(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];}
+    function lookAt(eye,center,up){var z=normalize([eye[0]-center[0],eye[1]-center[1],eye[2]-center[2]]),x=normalize(cross(up,z)),y=cross(z,x),m=identity();m[0]=x[0];m[1]=y[0];m[2]=z[0];m[4]=x[1];m[5]=y[1];m[6]=z[1];m[8]=x[2];m[9]=y[2];m[10]=z[2];m[12]=-dot(x,eye);m[13]=-dot(y,eye);m[14]=-dot(z,eye);return m;}
+    function toothGeometry(){
+      var rings=[[0,.24,.28],[.08,.31,.34],[.25,.30,.33],[.39,.23,.27],[.49,.14,.18]],segments=14,verts=[],indices=[];
+      rings.forEach(function(r){for(var i=0;i<segments;i++){var a=Math.PI*2*i/segments;verts.push(Math.cos(a)*r[1],r[0],Math.sin(a)*r[2]);}});
+      for(var y=0;y<rings.length-1;y++)for(var i=0;i<segments;i++){var a=y*segments+i,b=y*segments+(i+1)%segments,c=(y+1)*segments+(i+1)%segments,d=(y+1)*segments+i;indices.push(a,b,d,b,c,d);}
+      var bottom=verts.length/3;verts.push(0,0,0);for(var i=0;i<segments;i++)indices.push(bottom,(i+1)%segments,i);
+      var top=verts.length/3;verts.push(0,.52,0);var base=(rings.length-1)*segments;for(var i=0;i<segments;i++)indices.push(top,base+i,base+(i+1)%segments);
+      return {vertices:new Float32Array(verts),indices:new Uint16Array(indices)};
+    }
+    function gumGeometry(y){
+      var verts=[],steps=32;
+      for(var i=0;i<=steps;i++){var t=-Math.PI/2+Math.PI*i/steps;var x=Math.sin(t),z=Math.cos(t);verts.push(x*3.12,y,z*1.85,x*2.32,y,z*1.12);}
+      var flat=[];for(var i=0;i<steps;i++){var a=i*2,b=a+1,c=a+2,d=a+3;flat.push(verts[a*3],verts[a*3+1],verts[a*3+2],verts[b*3],verts[b*3+1],verts[b*3+2],verts[c*3],verts[c*3+1],verts[c*3+2],verts[b*3],verts[b*3+1],verts[b*3+2],verts[d*3],verts[d*3+1],verts[d*3+2],verts[c*3],verts[c*3+1],verts[c*3+2]);}
+      return new Float32Array(flat);
+    }
+    function compileShader(gl,type,source){var sh=gl.createShader(type);gl.shaderSource(sh,source);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS)){var err=gl.getShaderInfoLog(sh)||'shader error';gl.deleteShader(sh);throw new Error(err);}return sh;}
+    function buildTeeth(){
+      var upper=permanentUpper,lower=permanentLower,list=[];
+      function addRow(nums,y,flip){nums.forEach(function(number,i){var angle=-Math.PI/2+Math.PI*i/(nums.length-1);var x=Math.sin(angle)*2.82,z=Math.cos(angle)*1.56;var fromEnd=Math.min(i,nums.length-1-i);var size=fromEnd>=5?.82:fromEnd===4?.76:fromEnd===3?.70:fromEnd===2?.64:fromEnd===1?.59:.55;list.push({number:number,x:x,y:y,z:z,flip:flip,rot:angle*.42,size:size});});}
+      addRow(upper,.38,1);addRow(lower,-.38,-1);return list;
+    }
+    function initJaw(){
+      var canvas=byId('jaw3d');var gl=null;try{gl=canvas.getContext('webgl',{alpha:true,antialias:true,preserveDrawingBuffer:false})||canvas.getContext('experimental-webgl',{alpha:true,antialias:true});}catch(_){}
+      if(!gl){byId('modelState').textContent='تعذر تشغيل العرض ثلاثي الأبعاد على هذا الجهاز. استخدم أزرار أرقام الأسنان أسفل النموذج.';byId('modelState').hidden=false;return;}
+      try{
+        var vs='attribute vec3 a_position; uniform mat4 u_mvp; varying float v_shade; void main(){gl_Position=u_mvp*vec4(a_position,1.0);v_shade=0.78+0.22*max(0.0,a_position.y*1.8);}';
+        var fs='precision mediump float; uniform vec4 u_color; varying float v_shade; void main(){gl_FragColor=vec4(u_color.rgb*v_shade,u_color.a);}';
+        var program=gl.createProgram();gl.attachShader(program,compileShader(gl,gl.VERTEX_SHADER,vs));gl.attachShader(program,compileShader(gl,gl.FRAGMENT_SHADER,fs));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error('program link');
+        jaw.gl=gl;jaw.program=program;jaw.loc={position:gl.getAttribLocation(program,'a_position'),mvp:gl.getUniformLocation(program,'u_mvp'),color:gl.getUniformLocation(program,'u_color')};
+        var geo=toothGeometry();jaw.toothBuffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,jaw.toothBuffer);gl.bufferData(gl.ARRAY_BUFFER,geo.vertices,gl.STATIC_DRAW);
+        jaw.toothIndexBuffer=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,jaw.toothIndexBuffer);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,geo.indices,gl.STATIC_DRAW);jaw.toothIndexCount=geo.indices.length;
+        jaw.gumBuffers=[{buffer:gl.createBuffer(),vertices:gumGeometry(.28),color:[.72,.36,.39,1]},{buffer:gl.createBuffer(),vertices:gumGeometry(-.28),color:[.65,.30,.35,1]}];
+        jaw.gumBuffers.forEach(function(g){gl.bindBuffer(gl.ARRAY_BUFFER,g.buffer);gl.bufferData(gl.ARRAY_BUFFER,g.vertices,gl.STATIC_DRAW);});
+        jaw.teeth=buildTeeth();gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.clearColor(0,0,0,0);jaw.ready=true;renderJaw();
+        canvas.addEventListener('pointerdown',function(e){jaw.down={x:e.clientX,y:e.clientY,rx:jaw.rx||-.12,ry:jaw.ry||0};jaw.dragged=false;try{canvas.setPointerCapture(e.pointerId);}catch(_){}});
+        canvas.addEventListener('pointermove',function(e){if(!jaw.down)return;var dx=e.clientX-jaw.down.x,dy=e.clientY-jaw.down.y;if(Math.abs(dx)+Math.abs(dy)>5)jaw.dragged=true;if(jaw.dragged){jaw.ry=jaw.down.ry+dx*.009;jaw.rx=Math.max(-.85,Math.min(.65,jaw.down.rx+dy*.008));renderJaw();}});
+        canvas.addEventListener('pointerup',function(e){if(jaw.down&&!jaw.dragged){var rect=canvas.getBoundingClientRect();selectNearest(e.clientX-rect.left,e.clientY-rect.top,rect.width,rect.height);}jaw.down=null;});
+        canvas.addEventListener('pointercancel',function(){jaw.down=null;});
+        window.addEventListener('resize',renderJaw);
+      }catch(_){byId('modelState').textContent='تعذر إعداد العرض ثلاثي الأبعاد. استخدم أرقام الأسنان أسفل النموذج.';byId('modelState').hidden=false;}
+    }
+    function resizeJaw(){var canvas=byId('jaw3d'),gl=jaw.gl;if(!gl)return;var rect=canvas.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1),w=Math.max(1,Math.round(rect.width*dpr)),h=Math.max(1,Math.round(rect.height*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);}jaw.projection=perspective(.78,w/h,.1,60);jaw.view=lookAt([0,3.4,8.2],[0,0,0],[0,1,0]);jaw.global=multiply(rotateY(jaw.ry||0),rotateX(jaw.rx==null?-.12:jaw.rx));}
+    function mvpFor(model){return multiply(multiply(jaw.projection,jaw.view),multiply(jaw.global,model));}
+    function useBuffer(buffer){var gl=jaw.gl;gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.enableVertexAttribArray(jaw.loc.position);gl.vertexAttribPointer(jaw.loc.position,3,gl.FLOAT,false,0,0);}
+    function drawGum(g){var gl=jaw.gl;useBuffer(g.buffer);gl.uniformMatrix4fv(jaw.loc.mvp,false,mvpFor(identity()));gl.uniform4fv(jaw.loc.color,new Float32Array(g.color));gl.drawArrays(gl.TRIANGLES,0,g.vertices.length/3);}
+    function toothModel(t){return multiply(multiply(translate(t.x,t.y,t.z),rotateY(t.rot)),scale(t.size,t.size*t.flip,t.size));}
+    function drawTooth(t){var gl=jaw.gl;useBuffer(jaw.toothBuffer);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,jaw.toothIndexBuffer);gl.uniformMatrix4fv(jaw.loc.mvp,false,mvpFor(toothModel(t)));var chosen=ui.teeth.has(t.number),implant=chosen&&ui.service&&ui.service.preview_effect==='implant';var color=chosen?(implant?[.94,.52,.16,1]:[.06,.62,.54,1]):[.93,.87,.71,1];gl.uniform4fv(jaw.loc.color,new Float32Array(color));gl.drawElements(gl.TRIANGLES,jaw.toothIndexCount,gl.UNSIGNED_SHORT,0);}
+    function projectToScreen(t){var m=mvpFor(translate(t.x,t.y+(t.flip>0?.22:-.22),t.z)),x=m[12],y=m[13],z=m[14],w=m[15];if(!w)return null;var ndcX=x/w,ndcY=y/w;var rect=byId('jaw3d').getBoundingClientRect();return {x:(ndcX*.5+.5)*rect.width,y:(1-(ndcY*.5+.5))*rect.height,z:z/w};}
+    function renderJaw(){if(!jaw.ready)return;resizeJaw();var gl=jaw.gl;gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(jaw.program);jaw.gumBuffers.forEach(drawGum);jaw.teeth.forEach(drawTooth);}
+    function selectNearest(x,y,w,h){if(!jaw.ready)return;var best=null,bestDist=Infinity;jaw.teeth.forEach(function(t){var p=projectToScreen(t);if(!p||p.z>1||p.z< -1)return;var d=Math.hypot(p.x-x,p.y-y);if(d<bestDist){bestDist=d;best=t;}});if(best&&bestDist<Math.max(23,Math.min(38,w*.06)))toggleTooth(best.number);}
+
+    function renderQuestion(){
+      byId('questionText').textContent=ui.question||'أرسل إجابتك لمتابعة المعاينة.';
+      byId('questionCount').textContent='السؤال '+(ui.answers.length+1)+' من ١٢ كحد أقصى';
+      byId('options').textContent='';
+      (ui.options||[]).slice(0,4).forEach(function(value){var b=document.createElement('button');b.type='button';b.className='option';b.textContent=safeText(value,80);b.addEventListener('click',function(){submitAnswer(value);});byId('options').appendChild(b);});
+      byId('urgentNote').hidden=!ui.redFlag;
+      byId('answerText').value='';
+      setStage('consult');
+    }
+    async function startConsult(){
+      if(!ui.service||!ui.teeth.size)return;
+      setLoading(true,'جارٍ فتح الاستشارة السنية الآمنة…');
+      try{
+        var result;
+        if(DEMO){result={ok:true,stage:'consult',preview_no:'DEMO-2026-0001',question:demoQuestions[0].q,options:demoQuestions[0].options,answer_count:0};}
+        else result=await postApi(BOT_API,'dental_preview_start',{service_id:ui.service.id,teeth:Object.fromEntries(Array.from(ui.teeth).map(function(n){return [n,ui.service.preview_effect==='implant'?'implant':'pick'];}))});
+        ui.previewNo=result.preview_no||'';ui.answers=[];ui.question=result.question||'';ui.options=result.options||[];ui.redFlag=!!result.red_flag;
+        if(result.stage==='ready'){await completeConsult();return;}
+        renderQuestion();
+      }catch(e){toast(e.message||'تعذر بدء الاستشارة.', 'error');setStage('select');}
+      finally{setLoading(false);}
+    }
+    async function submitAnswer(value){
+      if(ui.submitting)return;var answer=safeText(value,600);if(!answer){toast('اكتب إجابة أو اختر أحد الخيارات.','error');return;}
+      ui.submitting=true;byId('sendAnswer').disabled=true;byId('loading').hidden=false;byId('loadingText').textContent='جارٍ حفظ الإجابة وجلب السؤال التالي…';
+      try{
+        var result;
+        if(DEMO){
+          ui.answers.push({q:ui.question,a:answer});demoQuestionIndex++;
+          result=demoQuestionIndex>=demoQuestions.length?{ok:true,done:true,answer_count:ui.answers.length,red_flag:/تورم|نزيف|شديد/.test(answer)}:{ok:true,done:false,answer_count:ui.answers.length,question:demoQuestions[demoQuestionIndex].q,options:demoQuestions[demoQuestionIndex].options,red_flag:/تورم|نزيف|شديد/.test(answer)};
+        }else{
+          result=await postApi(BOT_API,'dental_preview_answer',{answer:answer,answer_index:ui.answers.length});
+          ui.answers.push({q:ui.question,a:answer});
+        }
+        ui.redFlag=ui.redFlag||!!result.red_flag;
+        if(result.done){await completeConsult();return;}
+        ui.question=result.question||'';ui.options=result.options||[];renderQuestion();
+      }catch(e){toast(e.message||'تعذر حفظ الإجابة. أعد المحاولة.','error');}
+      finally{ui.submitting=false;byId('sendAnswer').disabled=false;byId('loading').hidden=true;}
+    }
+    async function completeConsult(){
+      byId('loading').hidden=false;byId('loadingText').textContent='جارٍ تجهيز البطاقة وحفظ التقرير للطبيب فقط…';
+      try{
+        if(!DEMO){var result=await postApi(BOT_API,'dental_preview_complete',{});ui.previewNo=result.preview_no||ui.previewNo;}
+        if(!ui.previewNo)ui.previewNo='DEMO-2026-0001';
+        ui.imageData=makeCardImage();byId('cardImage').src=ui.imageData;
+        setStage('card');
+      }catch(e){toast(e.message||'تعذر تجهيز البطاقة.','error');if(DEMO){setStage('card');}else setStage('consult');}
+      finally{byId('loading').hidden=true;}
+    }
+    function roundedRect(ctx,x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke();}}
+    function wrapText(ctx,text,maxWidth){var words=String(text||'').split(/\s+/),lines=[],line='';for(var i=0;i<words.length;i++){var test=line?line+' '+words[i]:words[i];if(line&&ctx.measureText(test).width>maxWidth){lines.push(line);line=words[i];}else line=test;}if(line)lines.push(line);return lines;}
+    function makeCardImage(){
+      var canvas=document.createElement('canvas');canvas.width=1200;canvas.height=900;var c=canvas.getContext('2d');
+      var bg=c.createLinearGradient(0,0,1200,900);bg.addColorStop(0,'#f6fbf8');bg.addColorStop(1,'#e9f4ef');c.fillStyle=bg;c.fillRect(0,0,1200,900);
+      roundedRect(c,38,34,1124,832,34,'#ffffff','#d7e8e1');
+      var head=c.createLinearGradient(60,50,1120,230);head.addColorStop(0,'#0d8175');head.addColorStop(1,'#084d48');roundedRect(c,58,54,1084,190,26,head,null);
+      c.fillStyle='#ffffff';c.direction='rtl';c.textAlign='right';c.font='900 40px system-ui,Tahoma,Arial';c.fillText('بطاقة معاينة أسنان أولية',1080,119);
+      c.font='700 23px system-ui,Tahoma,Arial';c.fillStyle='#d5f4eb';c.fillText(safeText(ui.clinicName,100),1080,168);
+      c.textAlign='left';c.font='800 22px system-ui,Tahoma,Arial';c.fillStyle='#f3d783';c.fillText('رقم المتابعة: '+safeText(ui.previewNo,40),95,204);
+      c.direction='rtl';c.textAlign='right';
+      roundedRect(c,80,276,1040,140,22,'#f2faf7','#d8eee5');
+      c.fillStyle='#0d6057';c.font='900 24px system-ui,Tahoma,Arial';c.fillText('الخدمة السنية',1060,322);
+      c.fillStyle='#183a35';c.font='800 31px system-ui,Tahoma,Arial';c.fillText(safeText(ui.service&&ui.service.name||'—',120),1060,371);
+      c.fillStyle='#627d75';c.font='700 20px system-ui,Tahoma,Arial';c.fillText('الأسنان المحددة: '+(Array.from(ui.teeth).sort().join(' · ')||'—'),1060,398);
+      c.fillStyle='#183a35';c.font='900 25px system-ui,Tahoma,Arial';c.fillText('ملخص ما ذكره المريض',1080,475);
+      c.strokeStyle='#e1ece7';c.lineWidth=2;c.beginPath();c.moveTo(80,492);c.lineTo(1120,492);c.stroke();
+      var y=532;c.font='600 20px system-ui,Tahoma,Arial';c.fillStyle='#294b44';
+      (ui.answers||[]).slice(0,8).forEach(function(item,index){var q=safeText(item.q,180),a=safeText(item.a,220);var lines=wrapText(c,(index+1)+'. '+q+' — '+a,980);lines.slice(0,2).forEach(function(line){c.fillText(line,1080,y);y+=31;});y+=7;});
+      if(!ui.answers.length){c.fillStyle='#678078';c.fillText('لم تُسجّل إجابات نصية في هذه المعاينة.',1080,y);y+=32;}
+      roundedRect(c,80,760,1040,72,16,'#fff8e6','#f1dfa8');
+      c.fillStyle='#6a5524';c.font='700 18px system-ui,Tahoma,Arial';c.fillText('هذه المعلومات أولية ومنقولة عن المريض؛ لا تمثل تشخيصاً أو خطة علاج. يعتمد التقييم بعد فحص الطبيب.',1080,804);
+      c.textAlign='left';c.fillStyle='#769088';c.font='600 14px system-ui,Tahoma,Arial';c.fillText(new Date().toLocaleDateString('ar'),94,845);
+      return canvas.toDataURL('image/png');
+    }
+    function renderCardImage(){if(!ui.previewNo)return;ui.imageData=makeCardImage();if(!byId('cardImage').hidden)byId('cardImage').src=ui.imageData;if(!byId('decisionCardImage').hidden)byId('decisionCardImage').src=ui.imageData;}
+    async function deliverCard(){
+      if(ui.submitting)return;ui.submitting=true;byId('deliverCard').disabled=true;byId('loading').hidden=false;byId('loadingText').textContent='جارٍ حفظ البطاقة الخاصة وإرسالها…';
+      try{
+        if(DEMO){ui.delivery={patient_photo_sent:false,doctor_photo_sent:false,demo:true};setStage('decision');byId('deliveryResult').textContent='وضع العرض فقط: لم تُرسل البطاقة ولم تُحفظ في قاعدة بيانات.';return;}
+        if(!ui.service||!ui.previewNo||!ui.imageData)throw new Error('بيانات البطاقة غير مكتملة.');
+        var selected=Array.from(ui.teeth).sort();if(!selected.length)throw new Error('حدد سناً واحداً على الأقل.');
+        var kind=ui.service.preview_effect==='implant'?'implant':'pick';var teeth={};selected.forEach(function(n){teeth[n]=kind;});
+        var response=await fetch(DELIVERY_API,{method:'POST',headers:{'Content-Type':'application/json','x-telegram-init-data':initData},body:JSON.stringify({action:'preview_card_finalize',clinic_id:clinicId,clinic_type:'dental',preview_no:ui.previewNo,services:[{id:ui.service.id,label:ui.service.name,effect:ui.service.preview_effect,teeth:selected}],teeth:teeth,badge_pos:{},image_ref:'dental-prebooking-miniapp-v1',image_scale:100,image_data:ui.imageData}),cache:'no-store',credentials:'omit'});
+        var result;try{result=await response.json();}catch(_){throw new Error('تعذر قراءة رد خدمة حفظ البطاقة.');}
+        if(!response.ok||result.ok!==true)throw new Error(result.error||'تعذر حفظ البطاقة وإرسالها.');
+        ui.delivery=result;byId('deliveryResult').textContent='حُفظت البطاقة. إرسال نسخة المريض: '+(result.patient_photo_sent?'تم':'تعذر')+'؛ نسخة العيادة: '+(result.doctor_photo_sent?'تم':'تعذر')+'.';
+        setStage('decision');
+        if(!result.patient_photo_sent||!result.doctor_photo_sent)toast('حُفظت البطاقة؛ قد يتعذر إرسال نسخة إلى إحدى المحادثتين. يمكنك متابعة قرار الحجز هنا.','info');
+      }catch(e){toast(e.message||'تعذر إرسال البطاقة.','error');}
+      finally{ui.submitting=false;byId('deliverCard').disabled=false;byId('loading').hidden=true;}
+    }
+    async function startBooking(){
+      if(ui.submitting)return;ui.submitting=true;byId('yesBooking').disabled=true;byId('noBooking').disabled=true;byId('loading').hidden=false;byId('loadingText').textContent='جارٍ تمرير موافقتك إلى مسار الحجز الحالي…';
+      try{
+        if(DEMO){setStage('booking_started');toast('وضع العرض فقط: لم يُنشأ موعد.','info');return;}
+        var result=await postApi(BOT_API,'dental_preview_start_booking',{preview_no:ui.previewNo,service_id:ui.service.id});
+        if(result.started!==true)throw new Error('لم يبدأ مسار الحجز.');
+        setStage('booking_started');
+        try{tg&&tg.close&&tg.close();}catch(_){}
+      }catch(e){toast(e.message||'تعذر بدء الحجز. لم يُنشأ موعد.','error');}
+      finally{ui.submitting=false;byId('yesBooking').disabled=false;byId('noBooking').disabled=false;byId('loading').hidden=true;}
+    }
+    async function declineBooking(){
+      if(ui.submitting)return;ui.submitting=true;byId('yesBooking').disabled=true;byId('noBooking').disabled=true;byId('loading').hidden=false;byId('loadingText').textContent='جارٍ حفظ قرارك…';
+      try{
+        if(DEMO){setStage('select');return;}
+        await postApi(BOT_API,'dental_preview_decline',{preview_no:ui.previewNo});
+        toast('تم حفظ المعاينة. لم يُنشأ أي حجز.','success');
+        try{tg&&tg.close&&tg.close();}catch(_){}
+      }catch(e){toast(e.message||'تعذر تحديث حالة المعاينة.','error');}
+      finally{ui.submitting=false;byId('yesBooking').disabled=false;byId('noBooking').disabled=false;byId('loading').hidden=true;}
+    }
+
+    function initDemo(){
+      byId('demoBanner').hidden=false;ui.clinicName='عيادة الأسنان التجريبية';
+      ui.services=[
+        {id:'demo-filling',name:'حشوة سنية تجميلية',preview_effect:'filling'},
+        {id:'demo-implant',name:'استشارة زراعة سنية',preview_effect:'implant'}
+      ];renderServices();byId('clinicName').textContent=ui.clinicName;setLoading(false);byId('selectStep').hidden=false;updateSelection();
+    }
+    async function start(){
+      if(DEMO){initDemo();return;}
+      if(!initData){showGate('يلزم فتح هذه الصفحة من زر العيادة داخل Telegram.');return;}
+      if(!isUuid(clinicId)){showGate('رابط العيادة غير صالح. أعد فتح زر المعاينة من محادثة العيادة.');return;}
+      try{tg.ready();tg.expand();}catch(_){}
+      try{
+        var profile=await postApi(BOT_API,'miniapp_bootstrap',{clinic_id:clinicId,clinic_type:'dental',q:0,part:''});
+        var verifiedId=String(profile.clinic&&profile.clinic.id||'');
+        if(verifiedId!==clinicId||profile.clinic_type!=='dental')throw new Error('هذه الصفحة مخصصة لمسار الأسنان في العيادة المرتبطة فقط.');
+        ui.clinicName=safeText(profile.clinic.name||'العيادة',120);byId('clinicName').textContent=ui.clinicName;
+        var serviceResult=await postApi(SERVICES_API,'patient_list',{clinic_id:clinicId,clinic_type:'dental'});
+        ui.services=(Array.isArray(serviceResult.services)?serviceResult.services:[]).filter(function(s){return isUuid(s.id)&&s.is_active===true&&!!effectLabels[s.preview_effect];});
+        renderServices();renderTeeth();initJaw();
+        var saved=await postApi(BOT_API,'dental_preview_state',{});
+        setLoading(false);
+        if(saved.stage==='booking_started'){setStage('booking_started');return;}
+        if(saved.stage==='new'){setStage('select');updateSelection();return;}
+        ui.previewNo=saved.preview_no||'';ui.answers=Array.isArray(saved.answers)?saved.answers:[];ui.question=saved.question||'';ui.options=Array.isArray(saved.options)?saved.options:[];ui.redFlag=ui.answers.some(function(x){return /تورم سريع|نزيف شديد|صعوبة في التنفس|صعوبة في البلع/.test(String(x.a||''));});
+        ui.service=ui.services.find(function(s){return s.id===String(saved.service&&saved.service.id||'');})||saved.service||null;
+        ui.teeth=new Set(Object.keys(saved.teeth||{}));renderServices();updateSelection();
+        if(saved.stage==='consult'){renderQuestion();return;}
+        if(saved.stage==='ready'){await completeConsult();return;}
+        if(saved.stage==='card'){ui.imageData=makeCardImage();byId('cardImage').src=ui.imageData;setStage('card');return;}
+        if(saved.stage==='decision'){ui.imageData=makeCardImage();byId('decisionCardImage').src=ui.imageData;byId('deliveryResult').textContent='حالة إرسال نسخة المريض: '+(saved.patient_photo_sent?'تم':'غير مؤكدة')+'؛ نسخة العيادة: '+(saved.doctor_photo_sent?'تم':'غير مؤكدة')+'.';setStage('decision');return;}
+        setStage('select');
+      }catch(e){setLoading(false);showGate(e.message||'تعذر تحميل المعاينة. أعد فتحها من Telegram.');}
+    }
+
+    byId('closeApp').addEventListener('click',function(){try{tg&&tg.close&&tg.close();}catch(_){}});
+    byId('closeAfterBooking').addEventListener('click',function(){try{tg&&tg.close&&tg.close();}catch(_){}});
+    byId('startConsult').addEventListener('click',startConsult);
+    byId('answerForm').addEventListener('submit',function(e){e.preventDefault();submitAnswer(byId('answerText').value);});
+    byId('saveAndClose').addEventListener('click',function(){toast('حُفظ التقدم؛ افتح «معاينة قبل الحجز» لاحقاً لمتابعة السؤال نفسه.','success');setTimeout(function(){try{tg&&tg.close&&tg.close();}catch(_){}},350);});
+    byId('deliverCard').addEventListener('click',deliverCard);
+    byId('yesBooking').addEventListener('click',startBooking);
+    byId('noBooking').addEventListener('click',declineBooking);
+    renderTeeth();
+    if(document.readyState==='complete')start();else window.addEventListener('load',start);
+  })();
+  </script>
+</body>
+</html>
