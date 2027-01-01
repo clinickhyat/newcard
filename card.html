@@ -4,10 +4,14 @@
 <script>
 (function(){
   var params=new URLSearchParams(location.search);
-  if(String(params.get('type')||'').toLowerCase()!=='dental')return;
-  var target=new URL('./card-test.html',location.href);
-  ['preview_no','clinic_id','cid'].forEach(function(key){var value=params.get(key);if(value)target.searchParams.set(key,value);});
-  target.searchParams.set('type','dental');
+  var type=String(params.get('type')||params.get('clinic_type')||'').toLowerCase();
+  var other=['heart','brain','lung','liver','kidney','intestine','pancreas','eye','skin'];
+  if(type!=='dental'&&other.indexOf(type)<0)return;
+  var dental=type==='dental';
+  var target=new URL(dental?'./index.html':'./professional-card.html',location.href);
+  ['preview_no','clinic_id','cid'].forEach(function(key){var value=params.get(key);if(value)target.searchParams.set(key,value.slice(0,100));});
+  if(dental)target.searchParams.set('card','1');
+  target.searchParams.set('type',type);
   location.replace(target.toString());
 })();
 </script>
