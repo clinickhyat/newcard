@@ -106,7 +106,7 @@
       <div class="legend"><span><i class="dot ivory"></i> غير محدد</span><span><i class="dot pick"></i> محدد</span><span><i class="dot implant"></i> مسار زراعة</span></div>
       <div class="tooth-groups" id="toothGroups"></div>
       <div class="selection-summary" id="selectionSummary">اختر خدمة وسناً واحداً على الأقل.</div>
-      <button id="startConsult" class="primary" type="button" disabled>ابدأ الاستشارة السنية داخل التطبيق</button>
+      <button id="startConsult" class="primary" type="button" disabled>متابعة إلى المعاينة الطبية</button>
     </section>
 
     <section id="consultStep" class="panel" hidden>
@@ -163,7 +163,7 @@
     var tg=window.Telegram&&window.Telegram.WebApp?window.Telegram.WebApp:null;
     var initData=tg&&typeof tg.initData==='string'?tg.initData:'';
     var ui={
-      stage:'select',clinicName:'العيادة',services:[],service:null,teeth:new Set(),answers:[],
+      stage:'select',clinicName:'العيادة',patientName:'',services:[],service:null,teeth:new Set(),answers:[],
       question:'',options:[],previewNo:'',imageData:'',delivery:null,submitting:false,redFlag:false
     };
     var permanentUpper=['18','17','16','15','14','13','12','11','21','22','23','24','25','26','27','28'];
@@ -373,6 +373,7 @@
       c.fillStyle='#0d6057';c.font='900 24px system-ui,Tahoma,Arial';c.fillText('الخدمة السنية',1060,322);
       c.fillStyle='#183a35';c.font='800 31px system-ui,Tahoma,Arial';c.fillText(safeText(ui.service&&ui.service.name||'—',120),1060,371);
       c.fillStyle='#627d75';c.font='700 20px system-ui,Tahoma,Arial';c.fillText('الأسنان المحددة: '+(Array.from(ui.teeth).sort().join(' · ')||'—'),1060,398);
+      c.fillStyle='#627d75';c.font='700 18px system-ui,Tahoma,Arial';c.fillText('المريض: '+safeText(ui.patientName||'—',80),1060,427);
       c.fillStyle='#183a35';c.font='900 25px system-ui,Tahoma,Arial';c.fillText('ملخص ما ذكره المريض',1080,475);
       c.strokeStyle='#e1ece7';c.lineWidth=2;c.beginPath();c.moveTo(80,492);c.lineTo(1120,492);c.stroke();
       var y=532;c.font='600 20px system-ui,Tahoma,Arial';c.fillStyle='#294b44';
@@ -391,7 +392,7 @@
         if(!ui.service||!ui.previewNo||!ui.imageData)throw new Error('بيانات البطاقة غير مكتملة.');
         var selected=Array.from(ui.teeth).sort();if(!selected.length)throw new Error('حدد سناً واحداً على الأقل.');
         var kind=ui.service.preview_effect==='implant'?'implant':'pick';var teeth={};selected.forEach(function(n){teeth[n]=kind;});
-        var response=await fetch(DELIVERY_API,{method:'POST',headers:{'Content-Type':'application/json','x-telegram-init-data':initData},body:JSON.stringify({action:'preview_card_finalize',clinic_id:clinicId,clinic_type:'dental',preview_no:ui.previewNo,services:[{id:ui.service.id,label:ui.service.name,effect:ui.service.preview_effect,teeth:selected}],teeth:teeth,badge_pos:{},image_ref:'dental-prebooking-miniapp-v1',image_scale:100,image_data:ui.imageData}),cache:'no-store',credentials:'omit'});
+        var response=await fetch(DELIVERY_API,{method:'POST',headers:{'Content-Type':'application/json','x-telegram-init-data':initData},body:JSON.stringify({action:'preview_card_finalize',clinic_id:clinicId,clinic_type:'dental',preview_no:ui.previewNo,patient_name:ui.patientName,services:[{id:ui.service.id,label:ui.service.name,effect:ui.service.preview_effect,teeth:selected}],teeth:teeth,badge_pos:{},image_ref:'dental-prebooking-miniapp-v1',image_scale:100,image_data:ui.imageData}),cache:'no-store',credentials:'omit'});
         var result;try{result=await response.json();}catch(_){throw new Error('تعذر قراءة رد خدمة حفظ البطاقة.');}
         if(!response.ok||result.ok!==true)throw new Error(result.error||'تعذر حفظ البطاقة وإرسالها.');
         ui.delivery=result;byId('deliveryResult').textContent='حُفظت البطاقة. إرسال نسخة المريض: '+(result.patient_photo_sent?'تم':'تعذر')+'؛ نسخة العيادة: '+(result.doctor_photo_sent?'تم':'تعذر')+'.';
@@ -423,7 +424,7 @@
     }
 
     function initDemo(){
-      byId('demoBanner').hidden=false;ui.clinicName='عيادة الأسنان التجريبية';
+      byId('demoBanner').hidden=false;ui.clinicName='عيادة الأسنان التجريبية';ui.patientName='مريض تجريبي';
       ui.services=[
         {id:'demo-filling',name:'حشوة سنية تجميلية',preview_effect:'filling'},
         {id:'demo-implant',name:'استشارة زراعة سنية',preview_effect:'implant'}
@@ -439,6 +440,7 @@
         var verifiedId=String(profile.clinic&&profile.clinic.id||'');
         if(verifiedId!==clinicId||profile.clinic_type!=='dental')throw new Error('هذه الصفحة مخصصة لمسار الأسنان في العيادة المرتبطة فقط.');
         ui.clinicName=safeText(profile.clinic.name||'العيادة',120);byId('clinicName').textContent=ui.clinicName;
+        ui.patientName=safeText(profile.patient_name||'—',80);
         var serviceResult=await postApi(SERVICES_API,'patient_list',{clinic_id:clinicId,clinic_type:'dental'});
         ui.services=(Array.isArray(serviceResult.services)?serviceResult.services:[]).filter(function(s){return isUuid(s.id)&&s.is_active===true&&!!effectLabels[s.preview_effect];});
         renderServices();renderTeeth();initJaw();
